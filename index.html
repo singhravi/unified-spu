@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPU Reform Portal — India</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#F0EEE8;color:#1A1A1A;min-height:100vh;font-size:14px}
+input,select,textarea{font-family:inherit;color:#1A1A1A;background:#fff;border:0.5px solid #C8C6BE;border-radius:8px;padding:7px 11px;font-size:13px;outline:none;width:100%;box-sizing:border-box}
+input:focus,select:focus{border-color:#185FA5;box-shadow:0 0 0 2px #185FA522}
+button{cursor:pointer;font-family:inherit;border-radius:8px;font-size:13px;font-weight:500;border:none;padding:7px 16px;transition:opacity .14s}
+button:hover{opacity:.83}
+.btn-primary{background:#185FA5;color:#fff}
+.btn-secondary{background:#F0EEE8;color:#5F5E5A;border:0.5px solid #C8C6BE}
+.btn-danger{background:#FCEBEB;color:#A32D2D;border:1px solid #E24B4A33}
+.btn-success{background:#1D9E75;color:#fff}
+.btn-sm{padding:4px 11px;font-size:12px;border-radius:6px}
+.card{background:#fff;border-radius:12px;border:0.5px solid #D8D6CE;padding:16px}
+.field{margin-bottom:12px}
+.lbl{font-size:11px;font-weight:500;color:#5F5E5A;margin-bottom:4px;display:block}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500}
+.tag-blue{background:#E6F1FB;color:#0C447C}
+.tag-green{background:#E1F5EE;color:#085041}
+.tag-amber{background:#FAEEDA;color:#633806}
+.tag-red{background:#FCEBEB;color:#791F1F}
+.tag-purple{background:#EEEDFE;color:#3C3489}
+.tag-gray{background:#F1EFE8;color:#444441}
+.nav{background:#185FA5;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100}
+.sidebar{width:210px;background:#fff;border-right:0.5px solid #D8D6CE;padding:10px 0;flex-shrink:0}
+.sitem{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;font-size:13px;color:#5F5E5A;border-left:3px solid transparent;transition:background .1s}
+.sitem:hover{background:#F5F4F0}
+.sitem.active{background:#EBF3FB;color:#185FA5;border-left-color:#185FA5;font-weight:500}
+.main{flex:1;padding:20px;overflow-y:auto;max-height:calc(100vh - 48px)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #E0DDD5;margin-bottom:14px}
+.tab{background:none;border:none;border-bottom:2px solid transparent;padding:7px 16px;cursor:pointer;font-size:13px;color:#888780;margin-bottom:-1px;font-weight:400}
+.tab.active{border-bottom-color:#185FA5;color:#185FA5;font-weight:500}
+.mc{background:#F5F4F0;border-radius:10px;padding:12px 14px}
+.mc-lbl{font-size:11px;color:#888780;margin-bottom:3px}
+.mc-val{font-size:20px;font-weight:500}
+.mc-sub{font-size:11px;color:#B4B2A9;margin-top:1px}
+.grid-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;color:#888780;padding:7px 10px;border-bottom:1px solid #E0DDD5;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid #F5F4F0;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.readonly-bar{background:#F5F4F0;border:0.5px solid #D8D6CE;border-radius:8px;padding:8px 12px;font-size:12px;color:#5F5E5A;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.alert-bar{background:#FCEBEB;border:1px solid #E24B4A33;border-radius:8px;padding:8px 12px;font-size:12px;color:#791F1F;font-weight:500;margin-bottom:12px}
+.vbar-wrap{display:flex;align-items:center;gap:7px}
+.vbar-track{flex:1;height:6px;border-radius:99px;background:#E8E6E0;overflow:hidden}
+.vbar-fill{height:100%;border-radius:99px;background:#1D9E75;transition:width .3s}
+.divider{height:1px;background:#E8E6E0;margin:10px 16px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border:0.5px solid #D8D6CE;margin:auto}
+.saved-toast{font-size:12px;color:#085041;font-weight:500;display:flex;align-items:center;gap:5px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.state-card{background:#fff;border-radius:12px;border:0.5px solid #D8D6CE;padding:12px 14px;cursor:pointer;transition:box-shadow .15s}
+.state-card:hover{box-shadow:0 0 0 2px #378ADD44}
+.section-title{font-size:14px;font-weight:500;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const ROLES={
+  ADMIN:       {key:"ADMIN",       label:"System Administrator",             scope:"centre",    access:"admin",icon:"⚙"},
+  UGC_NODAL:   {key:"UGC_NODAL",   label:"UGC Nodal Officer",               scope:"centre",    access:"view", icon:"🏛"},
+  STATE_SECY:  {key:"STATE_SECY",  label:"State Higher Edu. Secretary",     scope:"state",     access:"view", icon:"🏢"},
+  UNI_REGISTRAR:{key:"UNI_REGISTRAR",label:"University Registrar",          scope:"university",access:"edit", icon:"🎓"},
+  UNI_VC:      {key:"UNI_VC",      label:"Vice Chancellor",                 scope:"university",access:"view", icon:"👨‍🎓"},
+  DEPT_HOD:    {key:"DEPT_HOD",    label:"Dept. Head of Department",        scope:"department",access:"edit", icon:"📚"},
+};
+const ROLE_BG={ADMIN:"#FCEBEB",UGC_NODAL:"#E6F1FB",STATE_SECY:"#EEEDFE",UNI_REGISTRAR:"#E1F5EE",UNI_VC:"#FAEEDA",DEPT_HOD:"#EEEDFE"};
+const ROLE_TX={ADMIN:"#791F1F",UGC_NODAL:"#0C447C",STATE_SECY:"#3C3489",UNI_REGISTRAR:"#085041",UNI_VC:"#633806",DEPT_HOD:"#3C3489"};
+const ROLE_DESC={
+  ADMIN:"Full administrative access — approve users, manage all data",
+  UGC_NODAL:"Read/View access to all State Universities across India",
+  STATE_SECY:"View/Read access to all SPUs within the assigned state",
+  UNI_REGISTRAR:"Edit access to vacancy data and action points for the assigned university",
+  UNI_VC:"View access to all data for the assigned university",
+  DEPT_HOD:"Edit access to department vacancy data for the assigned department",
+};
+const THEMES=["Institutional Strengthening","Enhancing Access and Governance","New Models of Infrastructure","Targeted Research and Innovation","Interdisciplinary Learning","Strengthening Industry Linkages","Preparing a Tech-Ready Workforce","Advancing Internationalisation","Future Readiness of Agriculture Sector"];
+const APS=[
+  {id:1,action:"Launch of Global Talent Return Scheme",deadline:"Jul 2026",theme:0},
+  {id:2,action:"All SPUs to engage Professors of Practice",deadline:"Dec 2026",theme:0},
+  {id:3,action:"Mission Mode Faculty recruitment for SPUs with >30% vacancies",deadline:"Dec 2026",theme:0},
+  {id:4,action:"SPUs to develop Delivery Partnership Agreements (DPAs)",deadline:"Dec 2026",theme:1},
+  {id:5,action:"Update curricula for UG/PG Programmes with emerging areas",deadline:"Dec 2026",theme:4},
+  {id:6,action:"Adopt unified digital platforms across SPUs",deadline:"Dec 2026",theme:2},
+  {id:7,action:"6,000 HEIs to offer Apprenticeship Embedded Degree Programs",deadline:"Dec 2026",theme:5},
+  {id:8,action:"Develop cross-subject learning framework for Agriculture",deadline:"Dec 2026",theme:8},
+  {id:9,action:"Integrate Skill Courses as per UGC Guidelines",deadline:"Dec 2026",theme:6},
+  {id:10,action:"Framework for Vacancy Linked Grants",deadline:"Dec 2026",theme:0},
+  {id:11,action:"Set-up / LoI of 10 Foreign HEI Campuses in India",deadline:"Jul 2027",theme:7},
+  {id:12,action:"Train at least 25% Faculty on Emerging Technologies",deadline:"Jul 2027",theme:6},
+  {id:13,action:"Ensure 20% increase in GER in 18 States/UTs",deadline:"Dec 2027",theme:1},
+  {id:14,action:"Implement reforms to streamline regulation & promote autonomy",deadline:"Dec 2027",theme:1},
+  {id:15,action:"Ensure >25% students enrolled in Skill Courses",deadline:"Dec 2027",theme:6},
+  {id:16,action:"Strengthen innovation ecosystems through Incubation Centers",deadline:"Dec 2027",theme:3},
+  {id:17,action:"Increase international students by 20%",deadline:"Dec 2027",theme:7},
+  {id:18,action:"Convert 10 HEIs to Model Finishing Schools",deadline:"Dec 2027",theme:6},
+  {id:19,action:"Establish 10 Mega Educational Hubs / Clusters",deadline:"Dec 2028",theme:2},
+  {id:20,action:"Establish 05 Multiversities",deadline:"Dec 2028",theme:2},
+  {id:21,action:"Set-up 50 Research Parks",deadline:"Dec 2028",theme:3},
+];
+function randAP(s){const o=["Not Started","In Progress","Completed"];return APS.map(a=>({id:a.id,status:o[Math.abs((a.id*s+s)%3)]}));}
+
+const ALL_STATES=[
+  {id:"AP",name:"Andhra Pradesh",type:"State",nodalOfficer:"Dr. Vijaya Lakshmi Reddy",nodalEmail:"nodal.ap@ugc.gov.in",spus:[
+    {id:"ap1",name:"Andhra University",sanctioned:980,filled:680,depts:[{name:"Science",sanctioned:240,filled:160},{name:"Arts",sanctioned:260,filled:190},{name:"Commerce",sanctioned:220,filled:150},{name:"Engineering",sanctioned:260,filled:180}]},
+    {id:"ap2",name:"Sri Venkateswara University",sanctioned:820,filled:590,depts:[{name:"Science",sanctioned:200,filled:140},{name:"Arts",sanctioned:220,filled:170},{name:"Commerce",sanctioned:200,filled:140},{name:"Engineering",sanctioned:200,filled:140}]},
+    {id:"ap3",name:"Krishna University",sanctioned:600,filled:350,depts:[{name:"Science",sanctioned:150,filled:80},{name:"Arts",sanctioned:160,filled:95},{name:"Commerce",sanctioned:140,filled:80},{name:"Education",sanctioned:150,filled:95}]},
+  ],ap:randAP(3)},
+  {id:"AR",name:"Arunachal Pradesh",type:"State",nodalOfficer:"Dr. Tomo Riba",nodalEmail:"nodal.ar@ugc.gov.in",spus:[
+    {id:"ar1",name:"Rajiv Gandhi University",sanctioned:420,filled:240,depts:[{name:"Science",sanctioned:110,filled:55},{name:"Arts",sanctioned:120,filled:75},{name:"Commerce",sanctioned:100,filled:60},{name:"Social Work",sanctioned:90,filled:50}]},
+  ],ap:randAP(7)},
+  {id:"AS",name:"Assam",type:"State",nodalOfficer:"Dr. Bhupen Hazarika",nodalEmail:"nodal.as@ugc.gov.in",spus:[
+    {id:"as1",name:"Gauhati University",sanctioned:880,filled:620,depts:[{name:"Science",sanctioned:220,filled:155},{name:"Arts",sanctioned:240,filled:180},{name:"Commerce",sanctioned:210,filled:145},{name:"Law",sanctioned:210,filled:140}]},
+    {id:"as2",name:"Dibrugarh University",sanctioned:650,filled:420,depts:[{name:"Science",sanctioned:160,filled:95},{name:"Arts",sanctioned:180,filled:125},{name:"Commerce",sanctioned:155,filled:100},{name:"Petroleum Tech",sanctioned:155,filled:100}]},
+    {id:"as3",name:"Cotton University",sanctioned:480,filled:290,depts:[{name:"Science",sanctioned:120,filled:65},{name:"Arts",sanctioned:130,filled:80},{name:"Commerce",sanctioned:115,filled:70},{name:"Education",sanctioned:115,filled:75}]},
+  ],ap:randAP(11)},
+  {id:"BR",name:"Bihar",type:"State",nodalOfficer:"Dr. Rameshwar Singh",nodalEmail:"nodal.br@ugc.gov.in",spus:[
+    {id:"br1",name:"Patna University",sanctioned:900,filled:490,depts:[{name:"Science",sanctioned:225,filled:110},{name:"Arts",sanctioned:240,filled:140},{name:"Commerce",sanctioned:215,filled:120},{name:"Law",sanctioned:220,filled:120}]},
+    {id:"br2",name:"Magadh University",sanctioned:750,filled:380,depts:[{name:"Science",sanctioned:190,filled:85},{name:"Arts",sanctioned:200,filled:110},{name:"Commerce",sanctioned:180,filled:95},{name:"Education",sanctioned:180,filled:90}]},
+    {id:"br3",name:"B.R. Ambedkar Bihar University",sanctioned:680,filled:320,depts:[{name:"Science",sanctioned:170,filled:70},{name:"Arts",sanctioned:185,filled:95},{name:"Commerce",sanctioned:165,filled:80},{name:"Social Science",sanctioned:160,filled:75}]},
+  ],ap:randAP(5)},
+  {id:"CG",name:"Chhattisgarh",type:"State",nodalOfficer:"Dr. Sunita Sahu",nodalEmail:"nodal.cg@ugc.gov.in",spus:[
+    {id:"cg1",name:"Pt. Ravishankar Shukla University",sanctioned:720,filled:480,depts:[{name:"Science",sanctioned:180,filled:120},{name:"Arts",sanctioned:195,filled:135},{name:"Commerce",sanctioned:170,filled:115},{name:"Engineering",sanctioned:175,filled:110}]},
+    {id:"cg2",name:"Guru Ghasidas Vishwavidyalaya",sanctioned:540,filled:340,depts:[{name:"Science",sanctioned:135,filled:82},{name:"Arts",sanctioned:145,filled:95},{name:"Commerce",sanctioned:130,filled:82},{name:"Education",sanctioned:130,filled:81}]},
+  ],ap:randAP(9)},
+  {id:"GA",name:"Goa",type:"State",nodalOfficer:"Dr. Rama Velip",nodalEmail:"nodal.ga@ugc.gov.in",spus:[
+    {id:"ga1",name:"Goa University",sanctioned:480,filled:390,depts:[{name:"Science",sanctioned:120,filled:100},{name:"Arts",sanctioned:130,filled:108},{name:"Commerce",sanctioned:115,filled:90},{name:"Marine Sciences",sanctioned:115,filled:92}]},
+  ],ap:randAP(2)},
+  {id:"GJ",name:"Gujarat",type:"State",nodalOfficer:"Dr. Pradyuman Vyas",nodalEmail:"nodal.gj@ugc.gov.in",spus:[
+    {id:"gj1",name:"Gujarat University",sanctioned:1100,filled:820,depts:[{name:"Science",sanctioned:275,filled:210},{name:"Arts",sanctioned:290,filled:225},{name:"Commerce",sanctioned:265,filled:200},{name:"Law",sanctioned:270,filled:185}]},
+    {id:"gj2",name:"Saurashtra University",sanctioned:780,filled:530,depts:[{name:"Science",sanctioned:195,filled:128},{name:"Arts",sanctioned:210,filled:148},{name:"Commerce",sanctioned:185,filled:127},{name:"Engineering",sanctioned:190,filled:127}]},
+    {id:"gj3",name:"Veer Narmad South Gujarat University",sanctioned:660,filled:470,depts:[{name:"Science",sanctioned:165,filled:118},{name:"Arts",sanctioned:178,filled:130},{name:"Commerce",sanctioned:158,filled:112},{name:"Engineering",sanctioned:159,filled:110}]},
+  ],ap:randAP(4)},
+  {id:"HR",name:"Haryana",type:"State",nodalOfficer:"Dr. Dharamvir Singh",nodalEmail:"nodal.hr@ugc.gov.in",spus:[
+    {id:"hr1",name:"Kurukshetra University",sanctioned:850,filled:610,depts:[{name:"Science",sanctioned:213,filled:152},{name:"Arts",sanctioned:228,filled:167},{name:"Commerce",sanctioned:203,filled:143},{name:"Engineering",sanctioned:206,filled:148}]},
+    {id:"hr2",name:"Maharshi Dayanand University",sanctioned:720,filled:490,depts:[{name:"Science",sanctioned:180,filled:118},{name:"Arts",sanctioned:194,filled:138},{name:"Commerce",sanctioned:172,filled:118},{name:"Management",sanctioned:174,filled:116}]},
+  ],ap:randAP(6)},
+  {id:"HP",name:"Himachal Pradesh",type:"State",nodalOfficer:"Dr. Suresh Thakur",nodalEmail:"nodal.hp@ugc.gov.in",spus:[
+    {id:"hp1",name:"Himachal Pradesh University",sanctioned:680,filled:490,depts:[{name:"Science",sanctioned:170,filled:122},{name:"Arts",sanctioned:183,filled:136},{name:"Commerce",sanctioned:162,filled:116},{name:"Law",sanctioned:165,filled:116}]},
+  ],ap:randAP(8)},
+  {id:"JH",name:"Jharkhand",type:"State",nodalOfficer:"Dr. Kamla Devi",nodalEmail:"nodal.jh@ugc.gov.in",spus:[
+    {id:"jh1",name:"Ranchi University",sanctioned:780,filled:430,depts:[{name:"Science",sanctioned:195,filled:100},{name:"Arts",sanctioned:210,filled:122},{name:"Commerce",sanctioned:185,filled:103},{name:"Engineering",sanctioned:190,filled:105}]},
+    {id:"jh2",name:"Vinoba Bhave University",sanctioned:580,filled:305,depts:[{name:"Science",sanctioned:145,filled:70},{name:"Arts",sanctioned:158,filled:90},{name:"Commerce",sanctioned:138,filled:73},{name:"Education",sanctioned:139,filled:72}]},
+  ],ap:randAP(13)},
+  {id:"KA",name:"Karnataka",type:"State",nodalOfficer:"Dr. Suresh Babu Hegde",nodalEmail:"nodal.ka@ugc.gov.in",spus:[
+    {id:"ka1",name:"Bangalore University",sanctioned:1100,filled:820,depts:[{name:"Science",sanctioned:275,filled:210},{name:"Arts",sanctioned:290,filled:225},{name:"Commerce",sanctioned:265,filled:195},{name:"Law",sanctioned:270,filled:190}]},
+    {id:"ka2",name:"Mysore University",sanctioned:850,filled:710,depts:[{name:"Science",sanctioned:213,filled:182},{name:"Arts",sanctioned:228,filled:196},{name:"Engineering",sanctioned:409,filled:332}]},
+    {id:"ka3",name:"Dharwad University",sanctioned:700,filled:380,depts:[{name:"Science",sanctioned:175,filled:82},{name:"Arts",sanctioned:188,filled:98},{name:"Commerce",sanctioned:167,filled:92},{name:"Agriculture",sanctioned:170,filled:108}]},
+  ],ap:randAP(3)},
+  {id:"KL",name:"Kerala",type:"State",nodalOfficer:"Dr. Sreekumar Menon",nodalEmail:"nodal.kl@ugc.gov.in",spus:[
+    {id:"kl1",name:"University of Kerala",sanctioned:950,filled:800,depts:[{name:"Science",sanctioned:238,filled:202},{name:"Arts",sanctioned:255,filled:216},{name:"Commerce",sanctioned:227,filled:191},{name:"Law",sanctioned:230,filled:191}]},
+    {id:"kl2",name:"Mahatma Gandhi University",sanctioned:820,filled:670,depts:[{name:"Science",sanctioned:205,filled:168},{name:"Arts",sanctioned:220,filled:183},{name:"Commerce",sanctioned:196,filled:158},{name:"Technology",sanctioned:199,filled:161}]},
+    {id:"kl3",name:"Calicut University",sanctioned:780,filled:620,depts:[{name:"Science",sanctioned:195,filled:155},{name:"Arts",sanctioned:210,filled:170},{name:"Commerce",sanctioned:185,filled:148},{name:"Education",sanctioned:190,filled:147}]},
+  ],ap:randAP(1)},
+  {id:"MP",name:"Madhya Pradesh",type:"State",nodalOfficer:"Dr. Arun Mishra",nodalEmail:"nodal.mp@ugc.gov.in",spus:[
+    {id:"mp1",name:"Vikram University",sanctioned:780,filled:470,depts:[{name:"Science",sanctioned:195,filled:112},{name:"Arts",sanctioned:210,filled:130},{name:"Commerce",sanctioned:185,filled:113},{name:"Engineering",sanctioned:190,filled:115}]},
+    {id:"mp2",name:"Devi Ahilya Vishwavidyalaya",sanctioned:880,filled:580,depts:[{name:"Science",sanctioned:220,filled:142},{name:"Arts",sanctioned:237,filled:163},{name:"Commerce",sanctioned:210,filled:137},{name:"Management",sanctioned:213,filled:138}]},
+    {id:"mp3",name:"Barkatullah University",sanctioned:680,filled:360,depts:[{name:"Science",sanctioned:170,filled:83},{name:"Arts",sanctioned:183,filled:103},{name:"Commerce",sanctioned:162,filled:88},{name:"Law",sanctioned:165,filled:86}]},
+  ],ap:randAP(14)},
+  {id:"MH",name:"Maharashtra",type:"State",nodalOfficer:"Dr. Priya Deshmukh",nodalEmail:"nodal.mh@ugc.gov.in",spus:[
+    {id:"mh1",name:"University of Mumbai",sanctioned:1800,filled:1520,depts:[{name:"Science",sanctioned:450,filled:382},{name:"Arts",sanctioned:483,filled:411},{name:"Commerce",sanctioned:432,filled:366},{name:"Law",sanctioned:435,filled:361}]},
+    {id:"mh2",name:"Savitribai Phule Pune University",sanctioned:1200,filled:980,depts:[{name:"Science",sanctioned:300,filled:246},{name:"Engineering",sanctioned:323,filled:264},{name:"Humanities",sanctioned:288,filled:235},{name:"Management",sanctioned:289,filled:235}]},
+    {id:"mh3",name:"Nagpur University",sanctioned:900,filled:560,depts:[{name:"Science",sanctioned:225,filled:130},{name:"Arts",sanctioned:242,filled:158},{name:"Commerce",sanctioned:216,filled:133},{name:"Law",sanctioned:217,filled:139}]},
+  ],ap:randAP(2)},
+  {id:"MN",name:"Manipur",type:"State",nodalOfficer:"Dr. Thoithoi Singh",nodalEmail:"nodal.mn@ugc.gov.in",spus:[
+    {id:"mn1",name:"Manipur University",sanctioned:480,filled:290,depts:[{name:"Science",sanctioned:120,filled:68},{name:"Arts",sanctioned:129,filled:82},{name:"Commerce",sanctioned:115,filled:70},{name:"Social Science",sanctioned:116,filled:70}]},
+  ],ap:randAP(17)},
+  {id:"ML",name:"Meghalaya",type:"State",nodalOfficer:"Dr. Banshanlang Myrthong",nodalEmail:"nodal.ml@ugc.gov.in",spus:[
+    {id:"ml1",name:"North-Eastern Hill University",sanctioned:520,filled:340,depts:[{name:"Science",sanctioned:130,filled:82},{name:"Arts",sanctioned:140,filled:94},{name:"Commerce",sanctioned:124,filled:80},{name:"Social Science",sanctioned:126,filled:84}]},
+  ],ap:randAP(19)},
+  {id:"MZ",name:"Mizoram",type:"State",nodalOfficer:"Dr. Lalthansanga",nodalEmail:"nodal.mz@ugc.gov.in",spus:[
+    {id:"mz1",name:"Mizoram University",sanctioned:380,filled:230,depts:[{name:"Science",sanctioned:95,filled:55},{name:"Arts",sanctioned:103,filled:65},{name:"Commerce",sanctioned:90,filled:55},{name:"Education",sanctioned:92,filled:55}]},
+  ],ap:randAP(21)},
+  {id:"NL",name:"Nagaland",type:"State",nodalOfficer:"Dr. Kevichusa Medikhru",nodalEmail:"nodal.nl@ugc.gov.in",spus:[
+    {id:"nl1",name:"Nagaland University",sanctioned:360,filled:210,depts:[{name:"Science",sanctioned:90,filled:50},{name:"Arts",sanctioned:97,filled:60},{name:"Commerce",sanctioned:86,filled:51},{name:"Social Science",sanctioned:87,filled:49}]},
+  ],ap:randAP(23)},
+  {id:"OD",name:"Odisha",type:"State",nodalOfficer:"Dr. Bishnu Prasad Mohanty",nodalEmail:"nodal.od@ugc.gov.in",spus:[
+    {id:"od1",name:"Utkal University",sanctioned:880,filled:610,depts:[{name:"Science",sanctioned:220,filled:152},{name:"Arts",sanctioned:237,filled:168},{name:"Commerce",sanctioned:210,filled:144},{name:"Law",sanctioned:213,filled:146}]},
+    {id:"od2",name:"Sambalpur University",sanctioned:620,filled:390,depts:[{name:"Science",sanctioned:155,filled:93},{name:"Arts",sanctioned:167,filled:110},{name:"Commerce",sanctioned:148,filled:94},{name:"Engineering",sanctioned:150,filled:93}]},
+  ],ap:randAP(10)},
+  {id:"PB",name:"Punjab",type:"State",nodalOfficer:"Dr. Gurpreet Kaur",nodalEmail:"nodal.pb@ugc.gov.in",spus:[
+    {id:"pb1",name:"Panjab University",sanctioned:1100,filled:890,depts:[{name:"Science",sanctioned:275,filled:224},{name:"Arts",sanctioned:295,filled:242},{name:"Commerce",sanctioned:264,filled:212},{name:"Law",sanctioned:266,filled:212}]},
+    {id:"pb2",name:"Guru Nanak Dev University",sanctioned:820,filled:640,depts:[{name:"Science",sanctioned:205,filled:160},{name:"Arts",sanctioned:221,filled:175},{name:"Commerce",sanctioned:196,filled:151},{name:"Management",sanctioned:198,filled:154}]},
+  ],ap:randAP(4)},
+  {id:"RJ",name:"Rajasthan",type:"State",nodalOfficer:"Dr. Vikram Singh Rathore",nodalEmail:"nodal.rj@ugc.gov.in",spus:[
+    {id:"rj1",name:"University of Rajasthan",sanctioned:1000,filled:590,depts:[{name:"Science",sanctioned:250,filled:133},{name:"Arts",sanctioned:268,filled:168},{name:"Commerce",sanctioned:240,filled:143},{name:"Law",sanctioned:242,filled:146}]},
+    {id:"rj2",name:"JNV University Jodhpur",sanctioned:800,filled:510,depts:[{name:"Science",sanctioned:200,filled:122},{name:"Arts",sanctioned:215,filled:148},{name:"Commerce",sanctioned:192,filled:118},{name:"Engineering",sanctioned:193,filled:122}]},
+    {id:"rj3",name:"Kota University",sanctioned:650,filled:360,depts:[{name:"Science",sanctioned:163,filled:82},{name:"Arts",sanctioned:175,filled:105},{name:"Commerce",sanctioned:156,filled:93},{name:"Agriculture",sanctioned:156,filled:80}]},
+  ],ap:randAP(15)},
+  {id:"SK",name:"Sikkim",type:"State",nodalOfficer:"Dr. Tshering Bhutia",nodalEmail:"nodal.sk@ugc.gov.in",spus:[
+    {id:"sk1",name:"Sikkim University",sanctioned:320,filled:220,depts:[{name:"Science",sanctioned:80,filled:55},{name:"Humanities",sanctioned:86,filled:61},{name:"Social Science",sanctioned:77,filled:53},{name:"Management",sanctioned:77,filled:51}]},
+  ],ap:randAP(25)},
+  {id:"TN",name:"Tamil Nadu",type:"State",nodalOfficer:"Dr. Meenakshi Sundaram",nodalEmail:"nodal.tn@ugc.gov.in",spus:[
+    {id:"tn1",name:"University of Madras",sanctioned:1300,filled:1080,depts:[{name:"Science",sanctioned:325,filled:271},{name:"Arts",sanctioned:348,filled:292},{name:"Commerce",sanctioned:312,filled:259},{name:"Law",sanctioned:315,filled:258}]},
+    {id:"tn2",name:"Bharathiar University",sanctioned:950,filled:720,depts:[{name:"Science",sanctioned:238,filled:181},{name:"Arts",sanctioned:256,filled:205},{name:"Commerce",sanctioned:228,filled:171},{name:"Engineering",sanctioned:228,filled:163}]},
+    {id:"tn3",name:"Anna University",sanctioned:1100,filled:940,depts:[{name:"Engineering",sanctioned:365,filled:313},{name:"Technology",sanctioned:368,filled:314},{name:"Architecture",sanctioned:367,filled:313}]},
+  ],ap:randAP(2)},
+  {id:"TS",name:"Telangana",type:"State",nodalOfficer:"Dr. Padma Rao",nodalEmail:"nodal.ts@ugc.gov.in",spus:[
+    {id:"ts1",name:"Osmania University",sanctioned:1050,filled:740,depts:[{name:"Science",sanctioned:263,filled:185},{name:"Arts",sanctioned:282,filled:202},{name:"Commerce",sanctioned:252,filled:177},{name:"Engineering",sanctioned:253,filled:176}]},
+    {id:"ts2",name:"Kakatiya University",sanctioned:720,filled:460,depts:[{name:"Science",sanctioned:180,filled:110},{name:"Arts",sanctioned:194,filled:130},{name:"Commerce",sanctioned:172,filled:110},{name:"Education",sanctioned:174,filled:110}]},
+  ],ap:randAP(6)},
+  {id:"TR",name:"Tripura",type:"State",nodalOfficer:"Dr. Subir Chakraborty",nodalEmail:"nodal.tr@ugc.gov.in",spus:[
+    {id:"tr1",name:"Tripura University",sanctioned:480,filled:310,depts:[{name:"Science",sanctioned:120,filled:76},{name:"Arts",sanctioned:129,filled:87},{name:"Commerce",sanctioned:115,filled:73},{name:"Social Science",sanctioned:116,filled:74}]},
+  ],ap:randAP(18)},
+  {id:"UP",name:"Uttar Pradesh",type:"State",nodalOfficer:"Dr. Rajesh Kumar Sharma",nodalEmail:"nodal.up@ugc.gov.in",spus:[
+    {id:"up1",name:"University of Lucknow",sanctioned:1200,filled:780,depts:[{name:"Science",sanctioned:300,filled:188},{name:"Arts",sanctioned:322,filled:223},{name:"Commerce",sanctioned:288,filled:178},{name:"Law",sanctioned:290,filled:191}]},
+    {id:"up2",name:"Agra University",sanctioned:900,filled:520,depts:[{name:"Science",sanctioned:225,filled:118},{name:"Arts",sanctioned:242,filled:153},{name:"Commerce",sanctioned:216,filled:128},{name:"Education",sanctioned:217,filled:121}]},
+    {id:"up3",name:"BHU Varanasi",sanctioned:1500,filled:1200,depts:[{name:"Science",sanctioned:375,filled:302},{name:"Humanities",sanctioned:401,filled:323},{name:"Social Science",sanctioned:362,filled:288},{name:"Technology",sanctioned:362,filled:287}]},
+    {id:"up4",name:"Allahabad University",sanctioned:1100,filled:820,depts:[{name:"Science",sanctioned:275,filled:208},{name:"Arts",sanctioned:295,filled:232},{name:"Commerce",sanctioned:264,filled:192},{name:"Law",sanctioned:266,filled:188}]},
+  ],ap:randAP(5)},
+  {id:"UA",name:"Uttarakhand",type:"State",nodalOfficer:"Dr. Geeta Rawat",nodalEmail:"nodal.ua@ugc.gov.in",spus:[
+    {id:"ua1",name:"HNB Garhwal University",sanctioned:680,filled:440,depts:[{name:"Science",sanctioned:170,filled:108},{name:"Arts",sanctioned:183,filled:122},{name:"Commerce",sanctioned:163,filled:105},{name:"Engineering",sanctioned:164,filled:105}]},
+    {id:"ua2",name:"Kumaun University",sanctioned:580,filled:370,depts:[{name:"Science",sanctioned:145,filled:90},{name:"Arts",sanctioned:156,filled:105},{name:"Commerce",sanctioned:139,filled:88},{name:"Law",sanctioned:140,filled:87}]},
+  ],ap:randAP(8)},
+  {id:"WB",name:"West Bengal",type:"State",nodalOfficer:"Dr. Subrata Ghosh",nodalEmail:"nodal.wb@ugc.gov.in",spus:[
+    {id:"wb1",name:"University of Calcutta",sanctioned:1400,filled:1100,depts:[{name:"Science",sanctioned:350,filled:277},{name:"Arts",sanctioned:375,filled:299},{name:"Commerce",sanctioned:337,filled:265},{name:"Law",sanctioned:338,filled:259}]},
+    {id:"wb2",name:"Jadavpur University",sanctioned:980,filled:800,depts:[{name:"Science",sanctioned:245,filled:201},{name:"Engineering",sanctioned:263,filled:216},{name:"Arts",sanctioned:236,filled:191},{name:"Technology",sanctioned:236,filled:192}]},
+    {id:"wb3",name:"Vidyasagar University",sanctioned:620,filled:420,depts:[{name:"Science",sanctioned:155,filled:103},{name:"Arts",sanctioned:167,filled:117},{name:"Commerce",sanctioned:149,filled:101},{name:"Education",sanctioned:149,filled:99}]},
+  ],ap:randAP(3)},
+  // UTs
+  {id:"AN",name:"Andaman & Nicobar Islands",type:"UT",nodalOfficer:"Dr. Rajan Pillai",nodalEmail:"nodal.an@ugc.gov.in",spus:[
+    {id:"an1",name:"JNRM College",sanctioned:180,filled:120,depts:[{name:"Science",sanctioned:46,filled:30},{name:"Arts",sanctioned:49,filled:34},{name:"Commerce",sanctioned:43,filled:28},{name:"Education",sanctioned:42,filled:28}]},
+  ],ap:randAP(27)},
+  {id:"CH",name:"Chandigarh",type:"UT",nodalOfficer:"Dr. Harjeet Bedi",nodalEmail:"nodal.ch@ugc.gov.in",spus:[
+    {id:"ch1",name:"Panjab University Chandigarh",sanctioned:420,filled:360,depts:[{name:"Science",sanctioned:106,filled:91},{name:"Arts",sanctioned:113,filled:98},{name:"Commerce",sanctioned:101,filled:87},{name:"Law",sanctioned:100,filled:84}]},
+  ],ap:randAP(1)},
+  {id:"DN",name:"Dadra, Nagar Haveli & Daman, Diu",type:"UT",nodalOfficer:"Dr. Vijay Patel",nodalEmail:"nodal.dn@ugc.gov.in",spus:[
+    {id:"dn1",name:"Govt Arts & Science College",sanctioned:160,filled:90,depts:[{name:"Science",sanctioned:42,filled:22},{name:"Arts",sanctioned:45,filled:27},{name:"Commerce",sanctioned:38,filled:21},{name:"Education",sanctioned:35,filled:20}]},
+  ],ap:randAP(29)},
+  {id:"DL",name:"Delhi (NCT)",type:"UT",nodalOfficer:"Dr. Anita Kapoor",nodalEmail:"nodal.dl@ugc.gov.in",spus:[
+    {id:"dl1",name:"University of Delhi",sanctioned:2000,filled:1780,depts:[{name:"Science",sanctioned:500,filled:447},{name:"Arts",sanctioned:537,filled:479},{name:"Commerce",sanctioned:482,filled:427},{name:"Law",sanctioned:481,filled:427}]},
+    {id:"dl2",name:"Jamia Millia Islamia",sanctioned:1100,filled:910,depts:[{name:"Sciences",sanctioned:275,filled:229},{name:"Humanities",sanctioned:295,filled:247},{name:"Engineering",sanctioned:265,filled:217},{name:"Social Science",sanctioned:265,filled:217}]},
+  ],ap:randAP(1)},
+  {id:"JK",name:"Jammu & Kashmir",type:"UT",nodalOfficer:"Dr. Bashir Ahmad Dar",nodalEmail:"nodal.jk@ugc.gov.in",spus:[
+    {id:"jk1",name:"University of Jammu",sanctioned:780,filled:490,depts:[{name:"Science",sanctioned:195,filled:118},{name:"Arts",sanctioned:210,filled:135},{name:"Commerce",sanctioned:187,filled:118},{name:"Law",sanctioned:188,filled:119}]},
+    {id:"jk2",name:"University of Kashmir",sanctioned:820,filled:540,depts:[{name:"Science",sanctioned:205,filled:130},{name:"Arts",sanctioned:220,filled:148},{name:"Commerce",sanctioned:197,filled:131},{name:"Social Science",sanctioned:198,filled:131}]},
+  ],ap:randAP(16)},
+  {id:"LA",name:"Ladakh",type:"UT",nodalOfficer:"Dr. Sonam Wangchuk",nodalEmail:"nodal.la@ugc.gov.in",spus:[
+    {id:"la1",name:"University of Ladakh",sanctioned:200,filled:105,depts:[{name:"Science",sanctioned:52,filled:25},{name:"Arts",sanctioned:55,filled:30},{name:"Commerce",sanctioned:47,filled:25},{name:"Social Science",sanctioned:46,filled:25}]},
+  ],ap:randAP(31)},
+  {id:"LD",name:"Lakshadweep",type:"UT",nodalOfficer:"Dr. Abdul Rasheed",nodalEmail:"nodal.ld@ugc.gov.in",spus:[
+    {id:"ld1",name:"Govt College Lakshadweep",sanctioned:120,filled:70,depts:[{name:"Science",sanctioned:32,filled:18},{name:"Arts",sanctioned:34,filled:21},{name:"Commerce",sanctioned:28,filled:17},{name:"Education",sanctioned:26,filled:14}]},
+  ],ap:randAP(33)},
+  {id:"PY",name:"Puducherry",type:"UT",nodalOfficer:"Dr. Chandra Sekaran",nodalEmail:"nodal.py@ugc.gov.in",spus:[
+    {id:"py1",name:"Pondicherry University",sanctioned:580,filled:440,depts:[{name:"Science",sanctioned:145,filled:111},{name:"Arts",sanctioned:156,filled:120},{name:"Commerce",sanctioned:139,filled:105},{name:"Management",sanctioned:140,filled:104}]},
+  ],ap:randAP(2)},
+];
+
+let USERS=[
+  {id:"u1",name:"System Administrator",email:"admin@ugc.gov.in",role:"ADMIN",scope:"centre",stateId:null,spuId:null,dept:null,status:"approved",pw:"admin123",createdAt:"2025-01-01"},
+  {id:"u2",name:"Dr. Sunita Sharma",email:"sunita@ugc.gov.in",role:"UGC_NODAL",scope:"centre",stateId:null,spuId:null,dept:null,status:"approved",pw:"ugc123",createdAt:"2025-01-02"},
+  {id:"u3",name:"Dr. Anita Kapoor",email:"secy.dl@nic.in",role:"STATE_SECY",scope:"state",stateId:"DL",spuId:null,dept:null,status:"approved",pw:"dl123",createdAt:"2025-01-03"},
+  {id:"u4",name:"Prof. Ravi Kumar",email:"reg.du@university.in",role:"UNI_REGISTRAR",scope:"university",stateId:"DL",spuId:"dl1",dept:null,status:"approved",pw:"reg123",createdAt:"2025-01-04"},
+  {id:"u5",name:"Prof. Meera Nair",email:"vc.du@university.in",role:"UNI_VC",scope:"university",stateId:"DL",spuId:"dl1",dept:null,status:"approved",pw:"vc123",createdAt:"2025-01-05"},
+  {id:"u6",name:"Dr. S.K. Gupta",email:"hod.sci.du@university.in",role:"DEPT_HOD",scope:"department",stateId:"DL",spuId:"dl1",dept:"Science",status:"approved",pw:"hod123",createdAt:"2025-01-06"},
+  {id:"u7",name:"Dr. Priya Singh",email:"hod.arts.du@university.in",role:"DEPT_HOD",scope:"department",stateId:"DL",spuId:"dl1",dept:"Arts",status:"pending",pw:"hod456",createdAt:"2025-06-01"},
+  {id:"u8",name:"Dr. Venkat Rao",email:"secy.ts@nic.in",role:"STATE_SECY",scope:"state",stateId:"TS",spuId:null,dept:null,status:"pending",pw:"ts123",createdAt:"2025-06-10"},
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────
+let APP={
+  currentUser:null,page:"dashboard",selState:null,selSpu:null,
+  apStatuses:{}, vacData:{}, advertisements:{},
+};
+
+function vPct(s){return s.sanctioned>0?Math.round(((s.sanctioned-s.filled)/s.sanctioned)*100):0;}
+function isAlert(s){return vPct(s)>30;}
+function canEdit(u){return u&&(u.role==="UNI_REGISTRAR"||u.role==="DEPT_HOD"||u.role==="ADMIN");}
+function canViewAll(u){return u&&(u.role==="UGC_NODAL"||u.role==="ADMIN");}
+
+function getVacData(spuId){return APP.vacData[spuId]||null;}
+function setVacData(spuId,data){APP.vacData[spuId]=data;}
+function getAP(stateId){return APP.apStatuses[stateId]||null;}
+function setAP(stateId,data){APP.apStatuses[stateId]=data;}
+function getAd(spuId){return APP.advertisements[spuId]||null;}
+function setAd(spuId,data){APP.advertisements[spuId]=data;}
+
+// ─── RENDER HELPERS ───────────────────────────────────────────────────────
+function el(tag,attrs,...children){
+  const e=document.createElement(tag);
+  if(attrs)Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class")e.className=v;
+    else if(k==="style"&&typeof v==="object")Object.assign(e.style,v);
+    else if(k.startsWith("on"))e.addEventListener(k.slice(2).toLowerCase(),v);
+    else e.setAttribute(k,v);
+  });
+  children.flat(Infinity).forEach(c=>{if(c==null||c===false)return;e.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);});
+  return e;
+}
+function div(cls,...children){return el("div",{"class":cls},...children);}
+function span(cls,...children){return el("span",{"class":cls},...children);}
+function btn(cls,textOrStyle,textOrOnclick,onclick){
+  let style=null,text,cb;
+  if(textOrStyle&&typeof textOrStyle==="object"&&!textOrStyle.nodeType){
+    style=textOrStyle.style||textOrStyle;text=textOrOnclick;cb=onclick;
+  }else{text=textOrStyle;cb=textOrOnclick;}
+  const b=el("button",{"class":"btn "+cls,onClick:cb},text);
+  if(style)Object.assign(b.style,style);
+  return b;
+}
+function inp(type,placeholder,value,oninput){const i=el("input",{type,placeholder,value:value||""});i.addEventListener("input",oninput);return i;}
+function vbar(pct){
+  const c=pct>30?"#E24B4A":pct>20?"#EF9F27":"#1D9E75";
+  return div("vbar-wrap",
+    div("vbar-track",el("div",{class:"vbar-fill",style:{width:`${100-pct}%`}})),
+    el("span",{style:{fontSize:"11px",fontWeight:"500",color:c,minWidth:"32px",textAlign:"right"}},pct+"%")
+  );
+}
+function mc(label,value,sub,accent){
+  return div("mc",
+    el("div",{class:"mc-lbl"},label),
+    el("div",{class:"mc-val",style:{color:accent||"#1A1A1A"}},String(value)),
+    sub?el("div",{class:"mc-sub"},sub):null
+  );
+}
+function roleTag(role){
+  const r=ROLES[role];
+  return el("span",{style:{background:ROLE_BG[role],color:ROLE_TX[role],padding:"2px 8px",borderRadius:"99px",fontSize:"11px",fontWeight:"500"}},r.icon+" "+r.label);
+}
+function apBadge(status){
+  const bg={"Completed":"#E1F5EE","In Progress":"#FAEEDA","Not Started":"#F1EFE8"}[status];
+  const tx={"Completed":"#085041","In Progress":"#633806","Not Started":"#444441"}[status];
+  return el("span",{style:{background:bg,color:tx,padding:"2px 9px",borderRadius:"99px",fontSize:"11px",fontWeight:"500"}},status);
+}
+
+// ─── SVG CHART ────────────────────────────────────────────────────────────
+function buildChart(items){
+  // items: [{name, filled, sanctioned}]
+  const W=640,barH=28,gap=8,left=180,right=60,top=10;
+  const maxVal=Math.max(...items.map(d=>d.sanctioned),1);
+  const H=top+(barH+gap)*items.length+30;
+  const scaleX=x=>Math.round(left+(x/maxVal)*(W-left-right));
+
+  let svgContent=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${H}" style="display:block">`;
+  // X axis ticks
+  for(let i=0;i<=4;i++){
+    const v=Math.round((maxVal/4)*i);
+    const x=scaleX(v);
+    svgContent+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${H-20}" stroke="#E0DDD5" stroke-width="1"/>`;
+    svgContent+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="10" fill="#B4B2A9">${v>=1000?(v/1000).toFixed(0)+"k":v}</text>`;
+  }
+
+  items.forEach((d,i)=>{
+    const y=top+i*(barH+gap);
+    const vp=d.sanctioned>0?Math.round(((d.sanctioned-d.filled)/d.sanctioned)*100):0;
+    const vacColor=vp>30?"#E24B4A":vp>20?"#EF9F27":"#B4B2A9";
+    const filW=scaleX(d.filled)-left;
+    const vacW=scaleX(d.sanctioned)-left-filW;
+    // label
+    const shortName=d.name.length>26?d.name.slice(0,25)+"…":d.name;
+    svgContent+=`<text x="${left-8}" y="${y+barH/2+4}" text-anchor="end" font-size="11" fill="#5F5E5A">${shortName}</text>`;
+    // filled bar
+    svgContent+=`<rect x="${left}" y="${y}" width="${Math.max(0,filW)}" height="${barH}" fill="#1D9E75" rx="0"/>`;
+    // vacant bar
+    if(vacW>0)svgContent+=`<rect x="${left+filW}" y="${y}" width="${vacW}" height="${barH}" fill="${vacColor}" rx="0"/>`;
+    // pct label
+    svgContent+=`<text x="${scaleX(d.sanctioned)+4}" y="${y+barH/2+4}" font-size="11" fill="${vacColor}" font-weight="500">${vp}%</text>`;
+  });
+  svgContent+=`</svg>`;
+  const wrap=document.createElement("div");
+  wrap.style.overflowX="auto";
+  wrap.innerHTML=svgContent;
+  return wrap;
+}
+
+// ─── PAGES ────────────────────────────────────────────────────────────────
+function renderLogin(){
+  let emEl,pwEl,errEl;
+  const doLogin=()=>{
+    const u=USERS.find(x=>x.email===emEl.value.trim().toLowerCase()&&x.pw===pwEl.value);
+    if(!u){errEl.textContent="Invalid credentials.";return;}
+    if(u.status==="pending"){errEl.textContent="Account pending approval.";return;}
+    if(u.status==="rejected"){errEl.textContent="Account access denied.";return;}
+    APP.currentUser=u;render();
+  };
+  emEl=inp("email","your.email@gov.in","");
+  pwEl=inp("password","Password","");
+  pwEl.addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+  errEl=el("div",{style:{color:"#A32D2D",fontSize:"12px",marginBottom:"8px",minHeight:"18px"}});
+  const loginCard=el("div",{class:"card",style:{padding:"28px",marginBottom:"12px"}},
+    el("div",{style:{textAlign:"center",marginBottom:"22px"}},
+      el("div",{style:{fontSize:"36px",marginBottom:"6px"}},"🎓"),
+      el("div",{style:{fontSize:"18px",fontWeight:"500",marginBottom:"3px"}},"Sign In"),
+      el("div",{style:{fontSize:"12px",color:"#888780"}},"State Public University Reform Portal — India")
+    ),
+    errEl,
+    div("field",el("label",{class:"lbl"},"Email Address"),emEl),
+    div("field",el("label",{class:"lbl"},"Password"),pwEl),
+    btn("btn-primary",{style:{width:"100%",padding:"10px",fontSize:"14px",marginBottom:"12px"}},"Sign In",doLogin),
+    el("div",{style:{textAlign:"center",fontSize:"12px",color:"#888780"}},
+      "New user? ",
+      el("button",{style:{background:"none",border:"none",color:"#185FA5",fontWeight:"500",cursor:"pointer",fontSize:"12px"},onClick:()=>showRegisterModal()},"Register for access")
+    )
+  );
+
+
+  // ── Dynamic scope-aware demo panel ───────────────────────────────────────
+  let dRole="",dState="",dSpu="",dDept="";
+  const demoWrap=el("div",null);
+
+  const buildDemo=()=>{
+    demoWrap.innerHTML="";
+    const needsState=["STATE_SECY","UNI_REGISTRAR","UNI_VC","DEPT_HOD"].includes(dRole);
+    const needsSpu=["UNI_REGISTRAR","UNI_VC","DEPT_HOD"].includes(dRole);
+    const needsDept=dRole==="DEPT_HOD";
+
+    // Role selector
+    const roleEl2=el("select",null,
+      el("option",{value:""},"— Select Role —"),
+      ...Object.values(ROLES).map(r=>{const o=el("option",{value:r.key},r.icon+" "+r.label);if(r.key===dRole)o.selected=true;return o;})
+    );
+    roleEl2.addEventListener("change",e=>{dRole=e.target.value;dState="";dSpu="";dDept="";buildDemo();});
+    demoWrap.appendChild(div("field",el("label",{class:"lbl"},"Role"),roleEl2));
+
+    // State selector (STATE_SECY, UNI_REGISTRAR, UNI_VC, DEPT_HOD)
+    if(needsState){
+      const stEl2=el("select",null,
+        el("option",{value:""},"— Select State / UT —"),
+        ...ALL_STATES.map(s=>{const o=el("option",{value:s.id},s.name+" ("+s.type+")");if(s.id===dState)o.selected=true;return o;})
+      );
+      stEl2.addEventListener("change",e=>{dState=e.target.value;dSpu="";dDept="";buildDemo();});
+      demoWrap.appendChild(div("field",el("label",{class:"lbl"},"State / UT"),stEl2));
+    }
+
+    // University selector (UNI_REGISTRAR, UNI_VC, DEPT_HOD)
+    if(needsSpu&&dState){
+      const stSpus2=ALL_STATES.find(s=>s.id===dState)?.spus||[];
+      const spuEl2=el("select",null,
+        el("option",{value:""},"— Select University —"),
+        ...stSpus2.map(s=>{const o=el("option",{value:s.id},s.name);if(s.id===dSpu)o.selected=true;return o;})
+      );
+      spuEl2.addEventListener("change",e=>{dSpu=e.target.value;dDept="";buildDemo();});
+      demoWrap.appendChild(div("field",el("label",{class:"lbl"},"University"),spuEl2));
+    }
+
+    // Department selector (DEPT_HOD only)
+    if(needsDept&&dSpu){
+      const st2=ALL_STATES.find(s=>s.id===dState);
+      const depts2=st2?.spus.find(s=>s.id===dSpu)?.depts||[];
+      const deptEl2=el("select",null,
+        el("option",{value:""},"— Select Department —"),
+        ...depts2.map(d=>{const o=el("option",{value:d.name},d.name);if(d.name===dDept)o.selected=true;return o;})
+      );
+      deptEl2.addEventListener("change",e=>{dDept=e.target.value;buildDemo();});
+      demoWrap.appendChild(div("field",el("label",{class:"lbl"},"Department"),deptEl2));
+    }
+
+    // Show credentials when selection is complete
+    const ready=dRole&&(!needsState||dState)&&(!needsSpu||dSpu)&&(!needsDept||dDept);
+    if(ready){
+      // Find existing approved user matching the scope, or create a demo one
+      let du=USERS.find(x=>
+        x.role===dRole&&x.status==="approved"&&
+        (!needsState||(x.stateId===dState))&&
+        (!needsSpu||(x.spuId===dSpu))&&
+        (!needsDept||(x.dept===dDept))
+      );
+      if(!du){
+        const did="demo_"+dRole+"_"+(dState||"")+"_"+(dSpu||"")+"_"+(dDept||"").replace(/\W/g,"");
+        du=USERS.find(x=>x.id===did);
+        if(!du){
+          const stObj=dState?ALL_STATES.find(s=>s.id===dState):null;
+          const spuObj=dSpu&&stObj?stObj.spus.find(s=>s.id===dSpu):null;
+          const emailSlug=(dRole.toLowerCase()+"."+(dState||"nat")+(dSpu?"."+dSpu:"")).replace(/[^a-z0-9.]/g,"");
+          du={
+            id:did,
+            name:"Demo — "+ROLES[dRole].label+(stObj?" · "+stObj.name:"")+(spuObj?" · "+spuObj.name:"")+(dDept?" · "+dDept:""),
+            email:emailSlug+"@portal.demo.in",
+            role:dRole,scope:ROLES[dRole].scope,
+            stateId:dState||null,spuId:dSpu||null,dept:dDept||null,
+            status:"approved",pw:"demo123",
+            createdAt:new Date().toISOString().slice(0,10)
+          };
+          USERS.push(du);
+        }
+      }
+      const credBox=el("div",{style:{background:"#EBF3FB",border:"0.5px solid #B8D5F0",borderRadius:"8px",padding:"10px 12px",marginTop:"4px"}},
+        el("div",{style:{fontSize:"11px",color:"#0C447C",fontWeight:"600",marginBottom:"8px"}},"✓ Demo credentials"),
+        el("div",{style:{display:"flex",gap:"6px",alignItems:"center",marginBottom:"5px"}},
+          el("span",{style:{fontSize:"11px",color:"#5F5E5A",minWidth:"60px"}},"User ID:"),
+          el("code",{style:{fontSize:"11px",background:"#fff",padding:"2px 7px",borderRadius:"4px",flex:"1",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",border:"0.5px solid #C8C6BE"}},du.email)
+        ),
+        el("div",{style:{display:"flex",gap:"6px",alignItems:"center",marginBottom:"10px"}},
+          el("span",{style:{fontSize:"11px",color:"#5F5E5A",minWidth:"60px"}},"Password:"),
+          el("code",{style:{fontSize:"11px",background:"#fff",padding:"2px 7px",borderRadius:"4px",border:"0.5px solid #C8C6BE"}},du.pw)
+        ),
+        btn("btn-primary btn-sm","↗ Fill & Sign In",()=>{emEl.value=du.email;pwEl.value=du.pw;doLogin();})
+      );
+      demoWrap.appendChild(credBox);
+    }
+  };
+  buildDemo();
+
+  const demoCard=el("div",{class:"card",style:{padding:"14px"}},
+    el("div",{style:{fontSize:"11px",fontWeight:"600",color:"#888780",marginBottom:"10px",textTransform:"uppercase",letterSpacing:".5px"}},"Quick Demo Login"),
+    demoWrap
+  );
+  return el("div",{style:{minHeight:"100vh",background:"#F0EEE8",display:"flex",flexDirection:"column"}},
+    renderNav(),
+    el("div",{style:{flex:"1",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px"}},
+      el("div",{style:{width:"100%",maxWidth:"420px"}},loginCard,demoCard)
+    )
+  );
+}
+
+function showRegisterModal(){
+  const modal=renderRegisterModal(()=>document.body.removeChild(overlay));
+  const overlay=el("div",{class:"overlay"},modal);
+  document.body.appendChild(overlay);
+}
+
+function renderRegisterModal(onClose){
+  // ── Scope state ───────────────────────────────────────────────────────────
+  let role="",stateId="",spuId="",dept="";
+
+  // ── Text field values persist across rebuilds (dropdown changes) ──────────
+  let fName="",fEmail="",fMobile="",fPw="",fPw2="",fDesig="";
+
+  const wrapper=el("div",{class:"modal"});
+  const needsState=()=>["STATE_SECY","UNI_REGISTRAR","UNI_VC","DEPT_HOD"].includes(role);
+  const needsSpu=()=>["UNI_REGISTRAR","UNI_VC","DEPT_HOD"].includes(role);
+  const needsDept=()=>role==="DEPT_HOD";
+
+  const rebuild=()=>{wrapper.innerHTML="";wrapper.appendChild(buildForm());};
+
+  const buildForm=()=>{
+    const stSpus=stateId?ALL_STATES.find(s=>s.id===stateId)?.spus||[]:[];
+    const spDepts=spuId?stSpus.find(s=>s.id===spuId)?.depts||[]:[];
+
+    const errEl=el("div",{style:{color:"#A32D2D",fontSize:"12px",marginBottom:"8px",minHeight:"16px"}});
+
+    // ── Text inputs – restored with saved closure values ──────────────────
+    const nameEl =inp("text",    "Dr. / Prof. Full Name",          fName,  e=>fName  =e.target.value);
+    const emailEl=inp("email",   "official@gov.in",                fEmail, e=>fEmail =e.target.value);
+    const mobileEl=inp("text",   "+91 XXXXXXXXXX",                 fMobile,e=>fMobile=e.target.value);
+    const pwEl   =inp("password","Min 6 characters",               fPw,    e=>fPw    =e.target.value);
+    const pw2El  =inp("password","Confirm password",               fPw2,   e=>fPw2   =e.target.value);
+    const desigEl=inp("text",    "e.g. Registrar, HoD Physics Dept",fDesig,e=>fDesig =e.target.value);
+
+    // ── Role select – restores selected option after rebuild ──────────────
+    const roleEl=el("select",null,
+      el("option",{value:""},"— Select Role —"),
+      ...Object.values(ROLES).filter(r=>r.key!=="ADMIN").map(r=>{
+        const o=el("option",{value:r.key},r.icon+" "+r.label);
+        if(r.key===role)o.selected=true;
+        return o;
+      })
+    );
+    roleEl.addEventListener("change",e=>{role=e.target.value;stateId="";spuId="";dept="";rebuild();});
+
+    const fields=[
+      el("div",{style:{gridColumn:"1/-1"}},div("field",el("label",{class:"lbl"},"Full Name *"),nameEl)),
+      div("field",el("label",{class:"lbl"},"Official Email *"),emailEl),
+      div("field",el("label",{class:"lbl"},"Mobile"),mobileEl),
+      div("field",el("label",{class:"lbl"},"Password *"),pwEl),
+      div("field",el("label",{class:"lbl"},"Confirm Password *"),pw2El),
+      el("div",{style:{gridColumn:"1/-1"}},div("field",
+        el("label",{class:"lbl"},"Role *"),roleEl,
+        role?el("div",{style:{fontSize:"11px",color:"#3C3489",marginTop:"5px",padding:"5px 10px",background:"#EEEDFE",borderRadius:"6px"}},ROLE_DESC[role]):null
+      )),
+    ];
+
+    // ── State select – restores selected option ───────────────────────────
+    if(needsState()){
+      const stateEl=el("select",null,
+        el("option",{value:""},"— Select State / UT —"),
+        ...ALL_STATES.map(s=>{
+          const o=el("option",{value:s.id},s.name+" ("+s.type+")");
+          if(s.id===stateId)o.selected=true;
+          return o;
+        })
+      );
+      stateEl.addEventListener("change",e=>{stateId=e.target.value;spuId="";dept="";rebuild();});
+      fields.push(el("div",{style:{gridColumn:"1/-1"}},div("field",el("label",{class:"lbl"},"State / UT *"),stateEl)));
+    }
+
+    // ── University select – restores selected option ──────────────────────
+    if(needsSpu()&&stateId){
+      const spuEl=el("select",null,
+        el("option",{value:""},"— Select University —"),
+        ...stSpus.map(s=>{
+          const o=el("option",{value:s.id},s.name);
+          if(s.id===spuId)o.selected=true;
+          return o;
+        })
+      );
+      spuEl.addEventListener("change",e=>{spuId=e.target.value;dept="";rebuild();});
+      fields.push(el("div",{style:{gridColumn:"1/-1"}},div("field",el("label",{class:"lbl"},"University *"),spuEl)));
+    }
+
+    // ── Department select – restores selected option ──────────────────────
+    if(needsDept()&&spuId){
+      const deptEl=el("select",null,
+        el("option",{value:""},"— Select Department —"),
+        ...spDepts.map(d=>{
+          const o=el("option",{value:d.name},d.name);
+          if(d.name===dept)o.selected=true;
+          return o;
+        })
+      );
+      deptEl.addEventListener("change",e=>{dept=e.target.value;rebuild();});
+      fields.push(el("div",{style:{gridColumn:"1/-1"}},div("field",el("label",{class:"lbl"},"Department *"),deptEl)));
+    }
+
+    fields.push(el("div",{style:{gridColumn:"1/-1"}},div("field",el("label",{class:"lbl"},"Official Designation"),desigEl)));
+
+    const grid=el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px"}},...fields);
+    const note=el("div",{style:{background:"#F5F4F0",borderRadius:"8px",padding:"8px 12px",fontSize:"11px",color:"#5F5E5A",marginBottom:"14px"}},
+      "Registration will be reviewed by the System Administrator. Access granted upon approval."
+    );
+
+    const footer=el("div",{style:{display:"flex",gap:"10px",justifyContent:"flex-end"}},
+      btn("btn-secondary","Cancel",onClose),
+      btn("btn-primary","Submit Registration",()=>{
+        // ── Validations ────────────────────────────────────────────────────
+        const n=fName.trim(),e2=fEmail.trim().toLowerCase(),p=fPw,p2=fPw2;
+        if(!n||!e2||!p||!role){errEl.textContent="Please fill all required fields (marked *).";return;}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e2)){errEl.textContent="Enter a valid email address.";return;}
+        if(p.length<6){errEl.textContent="Password must be at least 6 characters.";return;}
+        if(p!==p2){errEl.textContent="Passwords do not match.";return;}
+        if(needsState()&&!stateId){errEl.textContent="Please select a State / UT.";return;}
+        if(needsSpu()&&!spuId){errEl.textContent="Please select a University.";return;}
+        if(needsDept()&&!dept){errEl.textContent="Please select a Department.";return;}
+        // ── Duplicate / rejected email handling ───────────────────────────
+        const existingUser=USERS.find(x=>x.email.toLowerCase()===e2&&!x.id.startsWith("demo_"));
+        if(existingUser){
+          if(existingUser.status==="pending"){errEl.textContent="This email is already registered and awaiting approval.";return;}
+          if(existingUser.status==="approved"){errEl.textContent="This email is already registered. Please sign in directly.";return;}
+          // status === "rejected" → allow re-application by updating the existing record
+          Object.assign(existingUser,{
+            name:n,role,scope:ROLES[role].scope,
+            stateId:stateId||null,spuId:spuId||null,dept:dept||null,
+            status:"pending",pw:p,
+            createdAt:new Date().toISOString().slice(0,10)
+          });
+        } else {
+          // ── Fresh registration ─────────────────────────────────────────
+          USERS.push({
+            id:"u"+Date.now(),name:n,email:e2,
+            role,scope:ROLES[role].scope,
+            stateId:stateId||null,spuId:spuId||null,dept:dept||null,
+            status:"pending",pw:p,
+            createdAt:new Date().toISOString().slice(0,10)
+          });
+        }
+        // ── In-modal success screen ────────────────────────────────────────
+        const stObj2=stateId?ALL_STATES.find(s=>s.id===stateId):null;
+        const spuObj2=spuId&&stObj2?stObj2.spus.find(s=>s.id===spuId):null;
+        wrapper.innerHTML="";
+        wrapper.appendChild(el("div",{style:{textAlign:"center",padding:"32px 20px"}},
+          el("div",{style:{fontSize:"44px",marginBottom:"12px"}},"✅"),
+          el("div",{style:{fontSize:"17px",fontWeight:"600",marginBottom:"6px"}},"Registration Submitted!"),
+          el("div",{style:{fontSize:"12px",color:"#888780",lineHeight:"1.8",marginBottom:"8px"}},
+            "Your application for ",
+            el("strong",null,ROLES[role].icon+" "+ROLES[role].label),
+            stObj2?" at "+stObj2.name:"",
+            spuObj2?" — "+spuObj2.name:"",
+            dept?" ("+dept+")":"",
+            " has been submitted."
+          ),
+          el("div",{style:{background:"#FAEEDA",borderRadius:"8px",padding:"10px 14px",fontSize:"12px",color:"#633806",marginBottom:"20px"}},
+            "⏳ Pending administrator approval. You will be able to sign in once your account is approved."
+          ),
+          btn("btn-primary","Close",onClose)
+        ));
+      })
+    );
+
+    return el("div",null,
+      el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"18px"}},
+        el("div",null,
+          el("div",{style:{fontSize:"16px",fontWeight:"500"}},"New User Registration"),
+          el("div",{style:{fontSize:"12px",color:"#888780",marginTop:"2px"}},"Account active after admin approval")
+        ),
+        btn("btn-secondary btn-sm","✕",onClose)
+      ),
+      errEl,grid,el("div",{style:{height:"12px"}}),note,footer
+    );
+  };
+
+  wrapper.appendChild(buildForm());
+  return wrapper;
+}
+
+function renderNav(){
+  const u=APP.currentUser;
+  const navEl=div("nav",
+    el("span",{style:{fontSize:"18px"}},"🎓"),
+    el("div",{style:{flex:"1"}},
+      el("div",{style:{fontWeight:"600",fontSize:"14px"}},"SPU Reform Portal"),
+      el("div",{style:{fontSize:"10px",opacity:".8"}},"Ministry of Education · UGC · India — 28 States & 8 Union Territories")
+    )
+  );
+  if(u){
+    const r=ROLES[u.role];
+    navEl.appendChild(
+      el("div",{style:{display:"flex",alignItems:"center",gap:"10px"}},
+        el("div",{style:{textAlign:"right",fontSize:"11px"}},
+          el("div",{style:{fontWeight:"500"}},u.name),
+          el("span",{style:{background:"rgba(255,255,255,.2)",padding:"1px 7px",borderRadius:"99px",fontSize:"10px"}},r.icon+" "+r.label)
+        ),
+        btn("btn-sm",{style:{background:"rgba(255,255,255,.15)",color:"#fff",border:"0.5px solid rgba(255,255,255,.3)"}},"Sign Out",()=>{APP.currentUser=null;APP.page="dashboard";APP.selState=null;APP.selSpu=null;render();})
+      )
+    );
+  }
+  return navEl;
+}
+
+function renderShell(sidebarItems,mainContent){
+  const u=APP.currentUser;
+  const r=ROLES[u.role];
+  const pending=USERS.filter(x=>x.status==="pending").length;
+  const sidebar=div("sidebar",
+    ...sidebarItems.map(item=>{
+      const d=div("sitem",el("span",{style:{fontSize:"14px"}},item.icon),el("span",null,item.label));
+      if(item.active)d.classList.add("active");
+      d.addEventListener("click",item.onClick);
+      return d;
+    }),
+    el("div",{class:"divider"}),
+    el("div",{style:{padding:"5px 18px",fontSize:"10px",color:"#B4B2A9",fontWeight:"600",textTransform:"uppercase",letterSpacing:".5px"}},"Access scope"),
+    el("div",{style:{padding:"4px 18px"}},
+      el("span",{style:{background:ROLE_BG[u.role],color:ROLE_TX[u.role],padding:"2px 8px",borderRadius:"99px",fontSize:"11px",fontWeight:"500"}},r.scope)
+    ),
+    el("div",{style:{padding:"4px 18px 4px",fontSize:"11px",color:"#5F5E5A"}},(canEdit(u)?"✏️ Edit access":"👁 View only")),
+    pending>0&&u.role==="ADMIN"?el("div",{style:{margin:"10px 14px 0",background:"#FCEBEB",borderRadius:"8px",padding:"7px 12px",fontSize:"12px",color:"#791F1F",cursor:"pointer"},onClick:()=>{APP.page="users";render();}},"⚠ "+pending+" pending approvals"):null
+  );
+  return el("div",{style:{display:"flex",flexDirection:"column",minHeight:"100vh"}},
+    renderNav(),
+    el("div",{style:{display:"flex",flex:"1"}},sidebar,el("div",{class:"main"},mainContent))
+  );
+}
+
+function renderDashboard(){
+  const u=APP.currentUser;
+  const visible=ALL_STATES.filter(s=>canViewAll(u)||s.id===u.stateId);
+  const totSan=visible.reduce((s,st)=>s+st.spus.reduce((a,x)=>a+x.sanctioned,0),0);
+  const totFil=visible.reduce((s,st)=>s+st.spus.reduce((a,x)=>a+x.filled,0),0);
+  const natVac=totSan>0?Math.round(((totSan-totFil)/totSan)*100):0;
+  const totSPUs=visible.reduce((s,st)=>s+st.spus.length,0);
+  const totAlerts=visible.reduce((s,st)=>s+st.spus.filter(isAlert).length,0);
+  const isRO=u.role==="STATE_SECY"||u.role==="UGC_NODAL";
+
+  const metrics=el("div",{class:"grid-metrics"},
+    canViewAll(u)?mc("States","28"):null,
+    canViewAll(u)?mc("Union Territories","8"):null,
+    mc("Total SPUs",totSPUs),
+    mc("Sanctioned",totSan.toLocaleString()),
+    mc("Filled",totFil.toLocaleString()),
+    mc("National Vacancy",natVac+"%",null,natVac>30?"#E24B4A":natVac>20?"#BA7517":"#1D9E75"),
+    mc("Alert SPUs",totAlerts,null,totAlerts>0?"#E24B4A":undefined)
+  );
+
+  // Chart
+  const chartItems=visible.map(st=>({name:st.name,filled:st.spus.reduce((a,x)=>a+x.filled,0),sanctioned:st.spus.reduce((a,x)=>a+x.sanctioned,0)}));
+  const chart=buildChart(chartItems);
+
+  // Legend
+  const legend=el("div",{style:{display:"flex",gap:"14px",marginTop:"6px",marginBottom:"18px",fontSize:"11px",color:"#888780",flexWrap:"wrap"}},
+    ...[["#1D9E75","Filled"],["#E24B4A","Vacant (>30%)"],["#EF9F27","Vacant (20-30%)"],["#B4B2A9","Vacant (<20%)"]].map(([c,l])=>
+      el("span",{style:{display:"flex",alignItems:"center",gap:"4px"}},
+        el("span",{style:{width:"10px",height:"10px",borderRadius:"2px",background:c,display:"inline-block"}}),l)
+    )
+  );
+
+  // State cards
+  const stateSection=el("div",null);
+  ["State","UT"].forEach(gt=>{
+    const grpTitle=el("div",{style:{fontSize:"11px",fontWeight:"600",color:"#B4B2A9",textTransform:"uppercase",letterSpacing:"1px",margin:"14px 0 8px"}},gt==="State"?"States (28)":"Union Territories (8)");
+    const grid=el("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:"8px",marginBottom:"8px"}});
+    visible.filter(s=>s.type===gt).forEach(st=>{
+      const s2=st.spus.reduce((a,x)=>a+x.sanctioned,0);
+      const f2=st.spus.reduce((a,x)=>a+x.filled,0);
+      const vp=s2>0?Math.round(((s2-f2)/s2)*100):0;
+      const als=st.spus.filter(isAlert).length;
+      const done=st.ap.filter(a=>a.status==="Completed").length;
+      const card=el("div",{class:"state-card",style:{border:als>0?"1px solid #E24B4A44":"0.5px solid #D8D6CE"}},
+        el("div",{style:{display:"flex",justifyContent:"space-between",marginBottom:"5px"}},
+          el("div",null,
+            el("div",{style:{fontWeight:"500",fontSize:"13px",marginBottom:"1px"}},st.name),
+            el("div",{style:{fontSize:"11px",color:"#888780"}},st.nodalOfficer)
+          ),
+          el("span",{class:"tag tag-blue"},st.id)
+        ),
+        el("div",{style:{fontSize:"11px",color:"#888780",marginBottom:"6px"}},st.spus.length+" SPUs · "+s2.toLocaleString()+" sanctioned · APs: "+done+"/21"),
+        vbar(vp),
+        el("div",{style:{marginTop:"6px"}},
+          als>0?el("span",{class:"tag tag-red"},"⚠ "+als+" need recruitment"):el("span",{class:"tag tag-green"},"✓ No critical vacancies")
+        )
+      );
+      card.addEventListener("click",()=>{APP.selState=st.id;APP.selSpu=null;render();});
+      grid.appendChild(card);
+    });
+    stateSection.appendChild(grpTitle);
+    stateSection.appendChild(grid);
+  });
+
+  const content=el("div",null,
+    isRO?el("div",{class:"readonly-bar"},"👁 You have read-only view access"):null,
+    el("div",{style:{marginBottom:"12px"}},
+      el("div",{style:{fontSize:"10px",color:"#B4B2A9",textTransform:"uppercase",letterSpacing:"1px",marginBottom:"2px"}},"Ministry of Education · UGC · India"),
+      el("div",{style:{fontSize:"18px",fontWeight:"500",marginBottom:"2px"}},canViewAll(u)?"National SPU Reform Dashboard":"State Overview"),
+      el("div",{style:{fontSize:"12px",color:"#888780"}},canViewAll(u)?"All 28 States & 8 Union Territories":"Showing your state data only")
+    ),
+    metrics,
+    el("div",{class:"section-title"},"Vacancy overview — all jurisdictions"),
+    chart,legend,
+    el("div",{class:"section-title"},"States & Union Territories — click to view details"),
+    stateSection
+  );
+
+  const navItems=[
+    {icon:"📊",label:"Dashboard",active:APP.page==="dashboard"&&!APP.selState,onClick:()=>{APP.page="dashboard";APP.selState=null;APP.selSpu=null;render();}},
+    {icon:"👤",label:"My Profile",active:APP.page==="profile",onClick:()=>{APP.page="profile";render();}},
+    ...(u.role==="ADMIN"?[{icon:"⚙",label:"User Management",active:APP.page==="users",onClick:()=>{APP.page="users";render();}}]:[]),
+  ];
+  return renderShell(navItems,content);
+}
+
+function renderStateDetail(stData){
+  const u=APP.currentUser;
+  const san=stData.spus.reduce((s,x)=>s+x.sanctioned,0);
+  const fil=stData.spus.reduce((s,x)=>s+x.filled,0);
+  const vp=san>0?Math.round(((san-fil)/san)*100):0;
+  const als=stData.spus.filter(isAlert);
+  const ap=getAP(stData.id)||[...stData.ap];
+  const done=ap.filter(a=>a.status==="Completed").length;
+  const isRO=u.role==="STATE_SECY"||u.role==="UGC_NODAL";
+  const canEditAP=u.role==="UNI_REGISTRAR"||u.role==="ADMIN";
+
+  let activeTab="spus";
+  const tabContent=el("div",null);
+
+  const renderSPUs=()=>{
+    tabContent.innerHTML="";
+    stData.spus.forEach(spu=>{
+      const svp=vPct(spu);
+      const restricted=["UNI_REGISTRAR","UNI_VC","DEPT_HOD"].includes(u.role)&&u.spuId!==spu.id;
+      const card=el("div",{class:"card",style:{marginBottom:"10px",border:svp>30?"1px solid #E24B4A44":"0.5px solid #D8D6CE",opacity:restricted?"0.55":"1",cursor:restricted?"not-allowed":"pointer"}},
+        el("div",{style:{display:"flex",alignItems:"center",gap:"10px",flexWrap:"wrap"}},
+          el("div",{style:{flex:"1"}},
+            el("div",{style:{display:"flex",alignItems:"center",gap:"6px",marginBottom:"4px",flexWrap:"wrap"}},
+              el("span",{style:{fontWeight:"500",fontSize:"14px"}},spu.name),
+              svp>30?el("span",{class:"tag tag-red"},"⚠ >30% Vacant"):null,
+              restricted?el("span",{class:"tag tag-gray"},"🔒 Out of scope"):null
+            ),
+            el("div",{style:{fontSize:"11px",color:"#888780",display:"flex",gap:"12px"}},
+              el("span",null,"Sanctioned: "+spu.sanctioned),
+              el("span",null,"Filled: "+spu.filled),
+              el("span",null,"Vacant: "+(spu.sanctioned-spu.filled))
+            )
+          ),
+          el("div",{style:{minWidth:"130px"}},vbar(svp))
+        )
+      );
+      if(!restricted)card.addEventListener("click",()=>{APP.selSpu=spu.id;render();});
+      tabContent.appendChild(card);
+    });
+  };
+
+  const renderAPs=()=>{
+    tabContent.innerHTML="";
+    const apLocal=getAP(stData.id)||[...stData.ap];
+    let changed={};
+    THEMES.forEach((theme,ti)=>{
+      const aps=APS.filter(a=>a.theme===ti);
+      if(!aps.length)return;
+      const themeCard=el("div",{class:"card",style:{marginBottom:"10px",padding:"0",overflow:"hidden"}},
+        el("div",{style:{background:"#F5F4F0",padding:"8px 14px",fontSize:"12px",fontWeight:"500",borderBottom:"0.5px solid #E8E6E0"}},
+          el("span",{style:{fontSize:"10px",color:"#B4B2A9",marginRight:"6px"}},"Theme "+(ti+1)),theme
+        )
+      );
+      aps.forEach(ap=>{
+        const cur=apLocal.find(x=>x.id===ap.id)||{status:"Not Started"};
+        const row=el("div",{style:{display:"flex",alignItems:"center",gap:"8px",padding:"9px 14px",borderBottom:"0.5px solid #F5F4F0",flexWrap:"wrap"}},
+          el("span",{style:{fontSize:"11px",fontWeight:"600",color:"#B4B2A9",minWidth:"22px"}},"#"+ap.id),
+          el("div",{style:{flex:"1",fontSize:"12px",minWidth:"160px"}},ap.action),
+          el("div",{style:{fontSize:"11px",color:"#B4B2A9",whiteSpace:"nowrap"}},ap.deadline)
+        );
+        if(canEditAP){
+          const sel=el("select",{style:{fontSize:"11px",padding:"3px 9px",borderRadius:"99px",fontWeight:"500",width:"auto"}},
+            ...["Not Started","In Progress","Completed"].map(s=>{const o=el("option",{value:s},s);if(s===cur.status)o.selected=true;return o;})
+          );
+          const bg={"Completed":"#E1F5EE","In Progress":"#FAEEDA","Not Started":"#F1EFE8"};
+          const tx={"Completed":"#085041","In Progress":"#633806","Not Started":"#444441"};
+          sel.style.background=bg[cur.status];sel.style.color=tx[cur.status];sel.style.border="1px solid "+bg[cur.status];
+          sel.addEventListener("change",e=>{changed[ap.id]=e.target.value;sel.style.background=bg[e.target.value];sel.style.color=tx[e.target.value];});
+          row.appendChild(sel);
+        }else{
+          row.appendChild(apBadge(cur.status));
+        }
+        themeCard.appendChild(row);
+      });
+      tabContent.appendChild(themeCard);
+    });
+    if(canEditAP){
+      let saved=false;
+      const toast=el("div",{class:"saved-toast",style:{display:"none"}},"✓ Saved successfully");
+      const saveBtn=btn("btn-primary","💾 Save Progress",()=>{
+        const updated=stData.ap.map(a=>({id:a.id,status:changed[a.id]||a.status}));
+        setAP(stData.id,updated);toast.style.display="flex";setTimeout(()=>toast.style.display="none",2500);
+      });
+      tabContent.appendChild(el("div",{style:{display:"flex",gap:"10px",alignItems:"center",marginTop:"6px"}},saveBtn,toast));
+    }
+  };
+
+  const tabBar=div("tabs");
+  [["spus","SPU Overview"],["ap","Action Points"]].forEach(([k,label])=>{
+    const t=el("button",{class:"tab"+(activeTab===k?" active":"")},label);
+    t.addEventListener("click",()=>{activeTab=k;tabBar.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");if(k==="spus")renderSPUs();else renderAPs();});
+    tabBar.appendChild(t);
+  });
+  renderSPUs();
+
+  const content=el("div",null,
+    el("div",{style:{display:"flex",alignItems:"center",gap:"8px",marginBottom:"12px",flexWrap:"wrap"}},
+      btn("btn-secondary btn-sm","← Back",()=>{APP.selState=null;APP.selSpu=null;render();}),
+      el("div",{style:{flex:"1"}}),
+      als.length>0?el("div",{class:"alert-bar",style:{margin:"0",padding:"5px 12px"}},"⚠ "+als.length+" SPU(s) need recruitment drive & fund allocation"):null
+    ),
+    isRO?el("div",{class:"readonly-bar"},"👁 Read-only view for your role"):null,
+    el("div",{style:{display:"flex",alignItems:"center",gap:"8px",marginBottom:"4px"}},
+      el("div",{style:{fontSize:"17px",fontWeight:"500"}},stData.name),
+      el("span",{class:stData.type==="UT"?"tag tag-amber":"tag tag-blue"},stData.type)
+    ),
+    el("div",{style:{fontSize:"12px",color:"#888780",marginBottom:"12px"}},stData.nodalOfficer+" · "+stData.nodalEmail),
+    el("div",{class:"grid-metrics"},
+      mc("SPUs",stData.spus.length),mc("Sanctioned",san.toLocaleString()),mc("Filled",fil.toLocaleString()),
+      mc("Vacancy",vp+"%",null,vp>30?"#E24B4A":vp>20?"#BA7517":"#1D9E75"),
+      mc("Alert SPUs",als.length,null,als.length>0?"#E24B4A":undefined),
+      mc("APs Done",done+"/21",null,"#1D9E75")
+    ),
+    tabBar,tabContent
+  );
+
+  const navItems=[
+    {icon:"📊",label:"Dashboard",active:false,onClick:()=>{APP.selState=null;APP.selSpu=null;APP.page="dashboard";render();}},
+    {icon:"👤",label:"My Profile",active:false,onClick:()=>{APP.page="profile";render();}},
+    ...(u.role==="ADMIN"?[{icon:"⚙",label:"User Management",active:false,onClick:()=>{APP.page="users";render();}}]:[]),
+  ];
+  return renderShell(navItems,content);
+}
+
+function renderSPUDetail(stData,spu){
+  const u=APP.currentUser;
+  const canEditVac=(u.role==="UNI_REGISTRAR"&&u.spuId===spu.id)||(u.role==="DEPT_HOD"&&u.spuId===spu.id)||u.role==="ADMIN";
+  const canEditAP=(u.role==="UNI_REGISTRAR"&&u.spuId===spu.id)||u.role==="ADMIN";
+  const deptOnly=u.role==="DEPT_HOD"&&u.spuId===spu.id?u.dept:null;
+  const vacLocal=getVacData(spu.id)||JSON.parse(JSON.stringify(spu));
+
+  let activeTab="vacancies";
+  const tabContent=el("div",null);
+
+  const renderVacancies=()=>{
+    tabContent.innerHTML="";
+    if(!canEditVac)tabContent.appendChild(el("div",{class:"readonly-bar"},"👁 Read-only view — you have view access only"));
+    const cur=getVacData(spu.id)||JSON.parse(JSON.stringify(spu));
+    const svp=vPct(cur);
+    if(svp>30)tabContent.appendChild(el("div",{class:"alert-bar"},"⚠ Vacancy >30% — Recruitment Drive Required · Fund Allocation to be Requested"));
+    tabContent.appendChild(el("div",{class:"grid-metrics"},
+      mc("Sanctioned",cur.sanctioned),mc("Filled",cur.filled),
+      mc("Vacant",cur.sanctioned-cur.filled,null,svp>30?"#E24B4A":undefined),
+      mc("Vacancy %",svp+"%",null,svp>30?"#E24B4A":svp>20?"#BA7517":"#1D9E75")
+    ));
+    tabContent.appendChild(el("div",{class:"section-title"},"Department-wise faculty data"));
+    const depts=deptOnly?cur.depts.filter(d=>d.name===deptOnly):cur.depts;
+    const localDepts=JSON.parse(JSON.stringify(depts));
+
+    localDepts.forEach((d,idx)=>{
+      const dp=d.sanctioned>0?Math.round(((d.sanctioned-d.filled)/d.sanctioned)*100):0;
+      const sanInp=canEditVac?inp("number","",d.sanctioned,e=>{localDepts[idx].sanctioned=parseInt(e.target.value)||0;}):el("div",{style:{padding:"7px 11px",background:"#F5F4F0",borderRadius:"8px",fontSize:"13px"}},d.sanctioned);
+      const filInp=canEditVac?inp("number","",d.filled,e=>{localDepts[idx].filled=parseInt(e.target.value)||0;}):el("div",{style:{padding:"7px 11px",background:"#F5F4F0",borderRadius:"8px",fontSize:"13px"}},d.filled);
+      const dCard=el("div",{class:"card",style:{marginBottom:"10px",border:dp>30?"1px solid #E24B4A44":"0.5px solid #D8D6CE"}},
+        el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"10px"}},
+          el("div",{style:{fontWeight:"500",fontSize:"14px"}},d.name),
+          dp>30?el("span",{class:"tag tag-red"},"⚠ Alert >30%"):null
+        ),
+        el("div",{class:"grid-2",style:{marginBottom:"8px"}},
+          div("field",el("label",{class:"lbl"},"Sanctioned Posts"),sanInp),
+          div("field",el("label",{class:"lbl"},"Filled Posts"),filInp)
+        ),
+        vbar(dp),
+        el("div",{style:{fontSize:"11px",color:"#888780",marginTop:"4px"}},(d.sanctioned-d.filled)+" posts vacant")
+      );
+      tabContent.appendChild(dCard);
+    });
+
+    if(canEditVac){
+      const toast=el("div",{class:"saved-toast",style:{display:"none"}},"✓ Saved successfully");
+      const saveBtn=btn("btn-primary","💾 Save Changes",()=>{
+        const updated={...cur,depts:cur.depts.map(d=>{const ld=localDepts.find(x=>x.name===d.name);return ld||d;})};
+        updated.filled=updated.depts.reduce((s,d)=>s+d.filled,0);
+        updated.sanctioned=updated.depts.reduce((s,d)=>s+d.sanctioned,0);
+        setVacData(spu.id,updated);
+        toast.style.display="flex";setTimeout(()=>toast.style.display="none",2500);
+      });
+      tabContent.appendChild(el("div",{style:{display:"flex",gap:"10px",alignItems:"center",marginTop:"6px"}},saveBtn,toast));
+    }
+  };
+
+  const renderAPs=()=>{
+    tabContent.innerHTML="";
+    if(!canEditAP)tabContent.appendChild(el("div",{class:"readonly-bar"},"👁 Read-only — only University Registrar can update action points"));
+    const apLocal=getAP(stData.id)||[...stData.ap];
+    const changed={};
+    THEMES.forEach((theme,ti)=>{
+      const aps=APS.filter(a=>a.theme===ti);if(!aps.length)return;
+      const themeCard=el("div",{class:"card",style:{marginBottom:"10px",padding:"0",overflow:"hidden"}},
+        el("div",{style:{background:"#F5F4F0",padding:"8px 14px",fontSize:"12px",fontWeight:"500",borderBottom:"0.5px solid #E8E6E0"}},
+          el("span",{style:{fontSize:"10px",color:"#B4B2A9",marginRight:"6px"}},"Theme "+(ti+1)),theme)
+      );
+      aps.forEach(ap=>{
+        const cur=apLocal.find(x=>x.id===ap.id)||{status:"Not Started"};
+        const row=el("div",{style:{display:"flex",alignItems:"center",gap:"8px",padding:"9px 14px",borderBottom:"0.5px solid #F5F4F0",flexWrap:"wrap"}},
+          el("span",{style:{fontSize:"11px",fontWeight:"600",color:"#B4B2A9",minWidth:"22px"}},"#"+ap.id),
+          el("div",{style:{flex:"1",fontSize:"12px",minWidth:"160px"}},ap.action),
+          el("div",{style:{fontSize:"11px",color:"#B4B2A9",whiteSpace:"nowrap"}},ap.deadline)
+        );
+        if(canEditAP){
+          const sel=el("select",{style:{fontSize:"11px",padding:"3px 9px",borderRadius:"99px",fontWeight:"500",width:"auto",cursor:"pointer"}},
+            ...["Not Started","In Progress","Completed"].map(s=>{const o=el("option",{value:s},s);if(s===cur.status)o.selected=true;return o;})
+          );
+          const bg={"Completed":"#E1F5EE","In Progress":"#FAEEDA","Not Started":"#F1EFE8"};
+          const tx={"Completed":"#085041","In Progress":"#633806","Not Started":"#444441"};
+          sel.style.background=bg[cur.status];sel.style.color=tx[cur.status];sel.style.border="1px solid "+bg[cur.status];
+          sel.addEventListener("change",e=>{changed[ap.id]=e.target.value;sel.style.background=bg[e.target.value];sel.style.color=tx[e.target.value];});
+          row.appendChild(sel);
+        }else{
+          row.appendChild(apBadge(cur.status));
+        }
+        themeCard.appendChild(row);
+      });
+      tabContent.appendChild(themeCard);
+    });
+    if(canEditAP){
+      const toast=el("div",{class:"saved-toast",style:{display:"none"}},"✓ Saved");
+      const saveBtn=btn("btn-primary","💾 Save Progress",()=>{
+        const updated=stData.ap.map(a=>({id:a.id,status:changed[a.id]||a.status}));
+        setAP(stData.id,updated);toast.style.display="flex";setTimeout(()=>toast.style.display="none",2500);
+      });
+      tabContent.appendChild(el("div",{style:{display:"flex",gap:"10px",alignItems:"center",marginTop:"6px"}},saveBtn,toast));
+    }
+  };
+
+  // ── Recruitment Advertisement tab ─────────────────────────────────────────
+  const renderRecruitAd=()=>{
+    tabContent.innerHTML="";
+    const cur=getVacData(spu.id)||JSON.parse(JSON.stringify(spu));
+    const totalVacant=cur.sanctioned-cur.filled;
+
+    // Init or retrieve ad record
+    let adData=getAd(spu.id);
+    if(!adData){
+      const today=new Date();
+      const lastDt=new Date(today.getTime()+45*86400000);
+      const fmt=d=>d.toISOString().slice(0,10);
+      adData={
+        status:"Draft",
+        refNo:"UGC/"+stData.id+"/"+spu.id.toUpperCase()+"/"+today.getFullYear()+"/R-"+(100+Math.floor(Math.random()*900)),
+        publishDate:fmt(today),
+        lastDate:fmt(lastDt),
+      };
+      setAd(spu.id,adData);
+    }
+
+    const adSBg={"Draft":"#F1EFE8","Published":"#E1F5EE","Closed":"#FCEBEB"};
+    const adSTx={"Draft":"#444441","Published":"#085041","Closed":"#791F1F"};
+
+    // Dept-wise vacancy split: Prof 20%, Assoc 30%, Asst 50%
+    const deptPosts=(cur.depts||[]).map(d=>{
+      const vac=Math.max(0,d.sanctioned-d.filled);
+      const prof=Math.round(vac*0.20);
+      const assoc=Math.round(vac*0.30);
+      const asst=vac-prof-assoc;
+      return{name:d.name,vac,prof,assoc,asst};
+    }).filter(d=>d.vac>0);
+
+    // No vacancies guard
+    if(totalVacant<=0){
+      tabContent.appendChild(el("div",{style:{textAlign:"center",padding:"36px 16px"}},
+        el("div",{style:{fontSize:"32px",marginBottom:"8px"}},"✅"),
+        el("div",{style:{fontWeight:"500",fontSize:"14px"}},"No vacancies to advertise"),
+        el("div",{style:{fontSize:"12px",color:"#888780",marginTop:"4px"}},"All sanctioned posts are currently filled.")
+      ));
+      return;
+    }
+
+    // ── Status & workflow controls ──────────────────────────────────────────
+    if(canEditVac){
+      const statusBar=el("div",{style:{display:"flex",alignItems:"center",gap:"10px",marginBottom:"14px",flexWrap:"wrap",padding:"10px 14px",background:"#F5F4F0",borderRadius:"10px"}},
+        el("span",{style:{fontSize:"12px",color:"#5F5E5A",fontWeight:"500"}},"Ad Status:"),
+        el("span",{style:{background:adSBg[adData.status],color:adSTx[adData.status],padding:"3px 12px",borderRadius:"99px",fontSize:"12px",fontWeight:"600"}},adData.status),
+        el("div",{style:{flex:"1"}}),
+        adData.status==="Draft"
+          ?btn("btn-success btn-sm","📢 Publish",()=>{adData.status="Published";adData.publishDate=new Date().toISOString().slice(0,10);setAd(spu.id,adData);renderRecruitAd();})
+          :null,
+        adData.status==="Published"
+          ?el("div",{style:{display:"flex",gap:"6px"}},
+              btn("btn-danger btn-sm","🔒 Close",()=>{adData.status="Closed";setAd(spu.id,adData);renderRecruitAd();}),
+              btn("btn-secondary btn-sm","↩ Revert to Draft",()=>{adData.status="Draft";setAd(spu.id,adData);renderRecruitAd();})
+            )
+          :null,
+        adData.status==="Closed"
+          ?btn("btn-secondary btn-sm","🔄 Re-open as Draft",()=>{adData.status="Draft";setAd(spu.id,adData);renderRecruitAd();})
+          :null
+      );
+      tabContent.appendChild(statusBar);
+    }
+
+    // ── Formal advertisement document ───────────────────────────────────────
+    const borderCol=adData.status==="Published"?"#1D9E75":adData.status==="Closed"?"#E24B4A":"#D8D6CE";
+    const adDoc=el("div",{class:"card",style:{padding:"0",border:"1.5px solid "+borderCol,overflow:"hidden"}},
+
+      // Letterhead
+      el("div",{style:{background:"linear-gradient(135deg,#185FA5,#0C447C)",color:"#fff",padding:"20px 24px",textAlign:"center"}},
+        el("div",{style:{fontSize:"10px",letterSpacing:"2px",textTransform:"uppercase",opacity:".75",marginBottom:"4px"}},stData.name+" · "+stData.type),
+        el("div",{style:{fontSize:"20px",fontWeight:"700",marginBottom:"4px"}},spu.name),
+        el("div",{style:{fontSize:"11px",opacity:".8"}},"Established under State Universities Act · NAAC Accredited · UGC Recognised"),
+        adData.status==="Published"
+          ?el("div",{style:{display:"inline-block",marginTop:"10px",background:"rgba(255,255,255,.2)",padding:"4px 14px",borderRadius:"99px",fontSize:"11px",fontWeight:"600"}},"🟢 ADVERTISEMENT LIVE")
+          :adData.status==="Closed"
+          ?el("div",{style:{display:"inline-block",marginTop:"10px",background:"rgba(255,0,0,.25)",padding:"4px 14px",borderRadius:"99px",fontSize:"11px",fontWeight:"600"}},"🔴 ADVERTISEMENT CLOSED")
+          :el("div",{style:{display:"inline-block",marginTop:"10px",background:"rgba(255,255,255,.12)",padding:"4px 14px",borderRadius:"99px",fontSize:"11px",fontWeight:"600"}},"📝 DRAFT")
+      ),
+
+      el("div",{style:{padding:"20px 24px"}},
+
+        // Ref + date row
+        el("div",{style:{display:"flex",justifyContent:"space-between",fontSize:"11px",color:"#5F5E5A",marginBottom:"14px",flexWrap:"wrap",gap:"4px"}},
+          el("div",null,"Ref. No.: ",el("strong",{style:{color:"#1A1A1A"}},adData.refNo)),
+          el("div",null,"Date: ",el("strong",{style:{color:"#1A1A1A"}},adData.publishDate))
+        ),
+
+        // Subject
+        el("div",{style:{background:"#EBF3FB",borderLeft:"3px solid #185FA5",borderRadius:"0 8px 8px 0",padding:"10px 14px",fontSize:"13px",fontWeight:"600",color:"#0C447C",marginBottom:"16px"}},
+          "ADVERTISEMENT FOR RECRUITMENT OF FACULTY POSITIONS"
+        ),
+
+        // Preamble
+        el("div",{style:{fontSize:"12px",lineHeight:"1.9",color:"#444441",marginBottom:"16px"}},
+          spu.name+" invites applications from eligible candidates for the following faculty positions as per UGC Regulations 2018 and amendments thereof. The posts are to be filled on regular basis from Indian citizens. Candidates fulfilling prescribed qualifications and experience are encouraged to apply online before the closing date."
+        ),
+
+        // Vacancy table
+        el("div",{style:{overflowX:"auto",marginBottom:"18px"}},
+          el("table",{style:{borderCollapse:"collapse",width:"100%"}},
+            el("thead",null,
+              el("tr",null,
+                ...["Department / Subject","Professor","Assoc. Professor","Asst. Professor","Total Vacant Posts"].map(h=>
+                  el("th",{style:{background:"#185FA5",color:"#fff",padding:"9px 12px",fontWeight:"600",fontSize:"11px",textTransform:"uppercase",letterSpacing:".4px",whiteSpace:"nowrap",textAlign:h==="Department / Subject"?"left":"center"}},h)
+                )
+              )
+            ),
+            el("tbody",null,
+              ...deptPosts.map((d,i)=>
+                el("tr",{style:{background:i%2===0?"#fff":"#F9F8F6"}},
+                  el("td",{style:{fontWeight:"500",fontSize:"12px",padding:"9px 12px",borderBottom:"0.5px solid #F0EEE8"}},d.name),
+                  ...[d.prof,d.assoc,d.asst].map(v=>el("td",{style:{textAlign:"center",fontSize:"12px",padding:"9px 12px",borderBottom:"0.5px solid #F0EEE8",color:v>0?"#1A1A1A":"#C8C6BE",fontWeight:v>0?"500":"400"}},v>0?v:"—")),
+                  el("td",{style:{textAlign:"center",fontWeight:"700",fontSize:"13px",color:"#185FA5",padding:"9px 12px",borderBottom:"0.5px solid #F0EEE8"}},d.vac)
+                )
+              ),
+              el("tr",{style:{background:"#EBF3FB",borderTop:"2px solid #185FA5"}},
+                el("td",{style:{fontWeight:"700",fontSize:"12px",padding:"9px 12px"}},"Grand Total"),
+                ...[["prof"],["assoc"],["asst"]].map(([k])=>
+                  el("td",{style:{textAlign:"center",fontWeight:"700",fontSize:"12px",padding:"9px 12px"}},deptPosts.reduce((s,d)=>s+d[k],0)||"—")
+                ),
+                el("td",{style:{textAlign:"center",fontWeight:"800",fontSize:"14px",color:"#185FA5",padding:"9px 12px"}},totalVacant)
+              )
+            )
+          )
+        ),
+
+        // Pay scales
+        el("div",{style:{marginBottom:"16px"}},
+          el("div",{style:{fontSize:"12px",fontWeight:"600",color:"#1A1A1A",marginBottom:"8px"}},"Pay Scales (as per 7th CPC / UGC norms)"),
+          el("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(175px,1fr))",gap:"6px"}},
+            ...[
+              ["Professor","Level 14","₹1,44,200 – ₹2,18,200","#FCEBEB","#791F1F"],
+              ["Assoc. Professor","Level 13A","₹1,31,400 – ₹2,04,700","#FAEEDA","#633806"],
+              ["Asst. Professor","Level 10","₹57,700 – ₹1,82,400","#E1F5EE","#085041"],
+            ].map(([title,level,range,bg,tx])=>
+              el("div",{style:{background:bg,borderRadius:"8px",padding:"9px 12px"}},
+                el("div",{style:{fontSize:"12px",fontWeight:"600",color:tx}},title),
+                el("div",{style:{fontSize:"10px",color:tx,opacity:".8",marginTop:"2px"}},level+" · "+range)
+              )
+            )
+          )
+        ),
+
+        // Essential qualifications
+        el("div",{style:{marginBottom:"16px"}},
+          el("div",{style:{fontSize:"12px",fontWeight:"600",color:"#1A1A1A",marginBottom:"8px"}},"Essential Qualifications (UGC Regulations 2018)"),
+          el("div",{style:{background:"#F5F4F0",borderRadius:"8px",padding:"12px 14px",fontSize:"11px",lineHeight:"2",color:"#5F5E5A"}},
+            el("div",null,el("strong",null,"Professor: "),"Ph.D. with 10 years of teaching/research experience; minimum 10 publications in peer-reviewed journals; evidence of guiding Ph.D. candidates."),
+            el("div",null,el("strong",null,"Assoc. Professor: "),"Ph.D. with 8 years of experience in teaching/research; minimum 7 publications in peer-reviewed journals."),
+            el("div",null,el("strong",null,"Asst. Professor: "),"Good academic record with minimum 55% marks at Master's level; NET/SET/SLET qualified OR Ph.D. in relevant discipline per UGC (Minimum Standards) Regulations.")
+          )
+        ),
+
+        // Last date + how to apply
+        el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px",marginBottom:"16px"}},
+          el("div",{style:{background:"#FAEEDA",border:"0.5px solid #ECD4A0",borderRadius:"10px",padding:"12px 14px"}},
+            el("div",{style:{fontSize:"11px",fontWeight:"600",color:"#633806",marginBottom:"6px"}},"📅 Last Date to Apply"),
+            el("div",{style:{fontSize:"18px",fontWeight:"700",color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}},adData.lastDate),
+            el("div",{style:{fontSize:"10px",color:"#888780",marginTop:"3px"}},"Application portal closes at 11:59 PM IST")
+          ),
+          el("div",{style:{background:"#EBF3FB",border:"0.5px solid #B8D5F0",borderRadius:"10px",padding:"12px 14px"}},
+            el("div",{style:{fontSize:"11px",fontWeight:"600",color:"#0C447C",marginBottom:"6px"}},"🌐 How to Apply"),
+            el("div",{style:{fontSize:"11px",color:"#1A1A1A",lineHeight:"1.7"}},"Apply online through UGC SPU Reform Portal. Upload all relevant documents. Application fee as per university norms. Hard copy not required.")
+          )
+        ),
+
+        // General conditions
+        el("div",{style:{background:"#F9F8F6",border:"0.5px solid #E0DDD5",borderRadius:"8px",padding:"10px 14px",marginBottom:"16px",fontSize:"10px",color:"#888780",lineHeight:"1.8"}},
+          el("strong",{style:{color:"#5F5E5A"}},"General Conditions: "),
+          "Canvassing in any form will disqualify the candidature. University reserves the right to fill or not fill any post. Incomplete/late applications will be summarily rejected. SC/ST/OBC/PwD candidates are eligible for reservation as per GoI/State norms. Age relaxation as per rules."
+        ),
+
+        // Footer
+        el("div",{style:{borderTop:"1px solid #E8E6E0",paddingTop:"12px",display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:"8px"}},
+          el("div",null,
+            el("div",{style:{fontWeight:"600",fontSize:"12px"}},"Registrar"),
+            el("div",{style:{fontSize:"11px",color:"#888780"}},spu.name+", "+stData.name)
+          ),
+          el("div",{style:{textAlign:"right",fontSize:"10px",color:"#B4B2A9"}},
+            el("div",null,"Nodal Officer: "+stData.nodalOfficer),
+            el("div",null,stData.nodalEmail)
+          )
+        )
+      )
+    );
+    tabContent.appendChild(adDoc);
+
+    // Last-date editor (Registrar / Admin, not when Closed)
+    if(canEditVac&&adData.status!=="Closed"){
+      const ldInp=el("input",{type:"date",value:adData.lastDate,style:{maxWidth:"180px"}});
+      ldInp.addEventListener("change",e=>{adData.lastDate=e.target.value;setAd(spu.id,adData);});
+      const toast2=el("div",{class:"saved-toast",style:{display:"none"}},"✓ Date updated");
+      tabContent.appendChild(
+        el("div",{style:{marginTop:"12px",display:"flex",alignItems:"center",gap:"10px",flexWrap:"wrap"}},
+          div("field",el("label",{class:"lbl"},"Update Last Date"),ldInp),
+          btn("btn-primary btn-sm","Update",()=>{renderRecruitAd();toast2.style.display="flex";setTimeout(()=>toast2.style.display="none",2000);}),
+          toast2
+        )
+      );
+    }
+  };
+
+  const tabBar=div("tabs");
+  const tabDefs=[["vacancies","Faculty Vacancies"],["ap","Action Points"],["ad","📢 Recruitment Ad"]];
+  tabDefs.forEach(([k,label])=>{
+    const t=el("button",{class:"tab"+(activeTab===k?" active":"")},label);
+    t.addEventListener("click",()=>{
+      activeTab=k;
+      tabBar.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+      t.classList.add("active");
+      if(k==="vacancies")renderVacancies();
+      else if(k==="ap")renderAPs();
+      else renderRecruitAd();
+    });
+    tabBar.appendChild(t);
+  });
+  renderVacancies();
+
+  const content=el("div",null,
+    el("div",{style:{display:"flex",alignItems:"center",gap:"8px",marginBottom:"12px"}},
+      btn("btn-secondary btn-sm","← Back to "+stData.name,()=>{APP.selSpu=null;render();}),
+      deptOnly?el("div",{class:"readonly-bar",style:{margin:"0",padding:"4px 10px"}},"📚 Dept view: "+deptOnly+" only"):null
+    ),
+    el("div",{style:{fontWeight:"500",fontSize:"17px",marginBottom:"2px"}},spu.name),
+    el("div",{style:{fontSize:"12px",color:"#888780",marginBottom:"14px"}},stData.name+" · "+stData.type),
+    tabBar,tabContent
+  );
+  const navItems=[
+    {icon:"📊",label:"Dashboard",active:false,onClick:()=>{APP.selState=null;APP.selSpu=null;APP.page="dashboard";render();}},
+    {icon:"👤",label:"My Profile",active:false,onClick:()=>{APP.page="profile";render();}},
+    ...(APP.currentUser.role==="ADMIN"?[{icon:"⚙",label:"User Management",active:false,onClick:()=>{APP.page="users";render();}}]:[]),
+  ];
+  return renderShell(navItems,content);
+}
+
+function renderProfile(){
+  const u=APP.currentUser;
+  const r=ROLES[u.role];
+  const stInfo=u.stateId?ALL_STATES.find(s=>s.id===u.stateId):null;
+  const spuInfo=u.spuId&&stInfo?stInfo.spus.find(s=>s.id===u.spuId):null;
+  const rows=[
+    ["Role",el("span",{style:{background:ROLE_BG[u.role],color:ROLE_TX[u.role],padding:"3px 9px",borderRadius:"99px",fontSize:"12px",fontWeight:"500"}},r.icon+" "+r.label)],
+    ["Access Level",el("span",{class:canEdit(u)?"tag tag-green":"tag tag-blue"},(r.access).toUpperCase())],
+    ["Scope",el("span",{class:"tag tag-purple"},r.scope)],
+    ["Status",el("span",{class:"tag tag-green"},"✓ Active")],
+    stInfo?["State / UT",el("span",null,stInfo.name)]:null,
+    spuInfo?["University",el("span",null,spuInfo.name)]:null,
+    u.dept?["Department",el("span",null,u.dept)]:null,
+  ].filter(Boolean);
+  const content=el("div",null,
+    el("div",{style:{fontSize:"17px",fontWeight:"500",marginBottom:"14px"}},"My Profile"),
+    el("div",{class:"card",style:{marginBottom:"12px"}},
+      el("div",{style:{display:"flex",alignItems:"center",gap:"14px",marginBottom:"18px"}},
+        el("div",{style:{width:"52px",height:"52px",borderRadius:"50%",background:ROLE_BG[u.role],display:"flex",alignItems:"center",justifyContent:"center",fontSize:"22px"}},r.icon),
+        el("div",null,el("div",{style:{fontSize:"16px",fontWeight:"500"}},u.name),el("div",{style:{fontSize:"12px",color:"#888780",marginTop:"2px"}},u.email))
+      ),
+      el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"14px"}},
+        ...rows.map(([label,val])=>el("div",null,el("label",{class:"lbl"},label),val))
+      )
+    ),
+    el("div",{class:"card"},
+      el("div",{style:{fontWeight:"500",marginBottom:"8px"}},"🔐 Access permissions"),
+      el("div",{style:{fontSize:"12px",color:"#5F5E5A",lineHeight:"1.8"}},ROLE_DESC[u.role])
+    )
+  );
+  const navItems=[
+    {icon:"📊",label:"Dashboard",active:false,onClick:()=>{APP.page="dashboard";render();}},
+    {icon:"👤",label:"My Profile",active:true,onClick:()=>{}},
+    ...(u.role==="ADMIN"?[{icon:"⚙",label:"User Management",active:false,onClick:()=>{APP.page="users";render();}}]:[]),
+  ];
+  return renderShell(navItems,content);
+}
+
+function renderUsers(){
+  let activeTab="pending";
+  const wrapper=el("div",null);
+  const buildContent=()=>{
+    wrapper.innerHTML="";
+    // Exclude auto-generated demo accounts from management
+    const realUsers=USERS.filter(u=>!u.id.startsWith("demo_"));
+    const pending=realUsers.filter(u=>u.status==="pending");
+    const approved=realUsers.filter(u=>u.status==="approved");
+    const rejected=realUsers.filter(u=>u.status==="rejected");
+    const stName=id=>id?ALL_STATES.find(s=>s.id===id)?.name||id:"—";
+    const spuName=(sid,uid)=>{if(!uid)return"—";const st=ALL_STATES.find(s=>s.id===sid);return st?.spus.find(sp=>sp.id===uid)?.name||"—";};
+
+    const metrics=el("div",{class:"grid-metrics"},
+      mc("Real Users",realUsers.length),
+      mc("Approved",approved.length,null,"#1D9E75"),
+      mc("Pending",pending.length,null,pending.length>0?"#E24B4A":undefined),
+      mc("Rejected",rejected.length,null,rejected.length>0?"#888780":undefined),
+      mc("Roles",Object.keys(ROLES).length)
+    );
+    const tabs=div("tabs");
+    [
+      ["pending","Pending ("+pending.length+")"],
+      ["approved","Approved ("+approved.length+")"],
+      ["rejected","Rejected"+(rejected.length>0?" ("+rejected.length+")":"")],
+      ["matrix","Role Matrix"]
+    ].forEach(([k,label])=>{
+      const t=el("button",{class:"tab"+(activeTab===k?" active":"")},label);
+      t.addEventListener("click",()=>{activeTab=k;buildContent();});
+      tabs.appendChild(t);
+    });
+
+    let tableContent;
+    if(activeTab==="matrix"){
+      tableContent=el("div",{style:{overflowX:"auto"}},
+        el("table",null,
+          el("thead",null,el("tr",null,...["Role","Scope","Access","View All","Edit Vacancies","Edit APs","Description"].map(c=>el("th",null,c)))),
+          el("tbody",null,...Object.values(ROLES).map(r=>{
+            const canE=r.access==="edit"||r.access==="admin";
+            return el("tr",null,
+              el("td",null,el("span",{style:{background:ROLE_BG[r.key],color:ROLE_TX[r.key],padding:"2px 8px",borderRadius:"99px",fontSize:"11px",fontWeight:"500"}},r.icon+" "+r.label)),
+              el("td",null,el("span",{class:"tag tag-blue"},r.scope)),
+              el("td",null,el("span",{class:r.access==="admin"?"tag tag-red":canE?"tag tag-green":"tag tag-gray"},r.access.toUpperCase())),
+              el("td",{style:{textAlign:"center"}},(r.key==="UGC_NODAL"||r.key==="ADMIN")?"✅":"—"),
+              el("td",{style:{textAlign:"center"}},canE?"✅":"—"),
+              el("td",{style:{textAlign:"center"}},(r.key==="UNI_REGISTRAR"||r.key==="ADMIN")?"✅":"—"),
+              el("td",null,el("span",{style:{fontSize:"11px",color:"#5F5E5A"}},ROLE_DESC[r.key]))
+            );
+          }))
+        )
+      );
+    } else {
+      const list=activeTab==="pending"?pending:activeTab==="approved"?approved:rejected;
+      if(list.length===0){
+        const emptyMsg={
+          pending:"No pending registrations — all caught up ✓",
+          approved:"No approved users yet",
+          rejected:"No rejected registrations"
+        }[activeTab];
+        tableContent=el("div",{style:{textAlign:"center",padding:"32px",color:"#888780",fontSize:"13px"}},emptyMsg);
+      } else {
+        const actionCell=(u)=>{
+          if(activeTab==="pending"){
+            return el("div",{style:{display:"flex",gap:"5px",flexWrap:"wrap"}},
+              btn("btn-success btn-sm","✓ Approve",()=>{
+                const ux=USERS.find(x=>x.id===u.id);
+                if(ux){ux.status="approved";}
+                buildContent();
+              }),
+              btn("btn-danger btn-sm","✕ Reject",()=>{
+                if(confirm("Reject registration for "+u.name+"?")){
+                  const ux=USERS.find(x=>x.id===u.id);
+                  if(ux)ux.status="rejected";
+                  buildContent();
+                }
+              })
+            );
+          }
+          if(activeTab==="approved"){
+            return u.id==="u1"
+              ?el("span",{style:{fontSize:"11px",color:"#B4B2A9"}},"Protected")
+              :btn("btn-danger btn-sm","Revoke",()=>{
+                  if(confirm("Revoke access for "+u.name+"? They will no longer be able to sign in.")){
+                    const ux=USERS.find(x=>x.id===u.id);
+                    if(ux)ux.status="rejected";
+                    buildContent();
+                  }
+                });
+          }
+          if(activeTab==="rejected"){
+            return btn("btn-secondary btn-sm","↩ Re-open",()=>{
+              const ux=USERS.find(x=>x.id===u.id);
+              if(ux){ux.status="pending";}
+              buildContent();
+            });
+          }
+        };
+
+        tableContent=el("div",{style:{overflowX:"auto"}},
+          el("table",null,
+            el("thead",null,el("tr",null,...["Name / Email","Role","Scope","State","University","Dept","Date","Action"].map(c=>el("th",null,c)))),
+            el("tbody",null,...list.map(u=>el("tr",null,
+              el("td",null,
+                el("div",{style:{fontWeight:"500",fontSize:"12px"}},u.name),
+                el("div",{style:{fontSize:"11px",color:"#888780"}},u.email)
+              ),
+              el("td",null,roleTag(u.role)),
+              el("td",null,el("span",{class:"tag tag-blue"},ROLES[u.role].scope)),
+              el("td",null,el("span",{style:{fontSize:"12px"}},stName(u.stateId))),
+              el("td",null,el("span",{style:{fontSize:"12px"}},spuName(u.stateId,u.spuId))),
+              el("td",null,el("span",{style:{fontSize:"12px"}},u.dept||"—")),
+              el("td",null,el("span",{style:{fontSize:"11px",color:"#888780"}},u.createdAt)),
+              el("td",null,actionCell(u))
+            )))
+          )
+        );
+      }
+    }
+
+    wrapper.appendChild(el("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"14px"}},
+      el("div",null,
+        el("div",{style:{fontSize:"18px",fontWeight:"500"}},"User Management"),
+        el("div",{style:{fontSize:"12px",color:"#888780",marginTop:"2px"}},"Role-based access registrations & approvals")
+      ),
+      pending.length>0?el("span",{class:"tag tag-red"},pending.length+" pending"):null
+    ));
+    wrapper.appendChild(metrics);
+    wrapper.appendChild(tabs);
+    wrapper.appendChild(tableContent);
+  };
+  buildContent();
+  const navItems=[
+    {icon:"📊",label:"Dashboard",active:false,onClick:()=>{APP.page="dashboard";render();}},
+    {icon:"👤",label:"My Profile",active:false,onClick:()=>{APP.page="profile";render();}},
+    {icon:"⚙",label:"User Management",active:true,onClick:()=>{}},
+  ];
+  return renderShell(navItems,wrapper);
+}
+
+// ─── MAIN RENDER ──────────────────────────────────────────────────────────
+function render(){
+  const root=document.getElementById("root");
+  root.innerHTML="";
+  const u=APP.currentUser;
+  if(!u){root.appendChild(renderLogin());return;}
+  if(APP.page==="profile"){root.appendChild(renderProfile());return;}
+  if(APP.page==="users"&&u.role==="ADMIN"){root.appendChild(renderUsers());return;}
+  if(APP.selSpu&&APP.selState){
+    const stData=ALL_STATES.find(s=>s.id===APP.selState);
+    const spuData=stData?.spus.find(s=>s.id===APP.selSpu);
+    if(stData&&spuData){root.appendChild(renderSPUDetail(stData,spuData));return;}
+  }
+  if(APP.selState){
+    const stData=ALL_STATES.find(s=>s.id===APP.selState);
+    if(stData){root.appendChild(renderStateDetail(stData));return;}
+  }
+  root.appendChild(renderDashboard());
+}
+
+render();
+</script>
+</body>
+</html>
